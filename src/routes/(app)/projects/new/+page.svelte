@@ -264,7 +264,7 @@
 			<div
 				class="project-scroll max-h-72 overflow-y-auto rounded-xl border-2 border-[#8B81FF]/50 bg-[#0d1a2d] p-2"
 			>
-				{#if data.projects.length > 0}
+				{#if data.projects && data.projects.length > 0}
 					{#each data.projects as proj}
 						<label
 							class="group relative flex cursor-pointer items-center gap-3 rounded-lg px-4 py-3 transition-colors hover:bg-[#E2BEFF]/5 has-[:checked]:bg-primary/10"

@@ -1,5 +1,5 @@
 #!/bin/sh
 set -eu
 
-node ./scripts/run-drizzle-migrations.mjs
-exec node build
+bun ./scripts/run-drizzle-migrations.mjs
+exec bun ./build/index.js

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
 	import type { PageData, ActionData } from './$types';
-	import { KeyRound, Copy, Check, Trash2, Ban } from 'lucide-svelte';
+	import { KeyRound, Copy, Check, Trash2, Ban } from '@lucide/svelte';
 
 	let { data, form }: { data: PageData; form: ActionData } = $props();
 

@@ -52,10 +52,7 @@ export async function editMessage(
 	return resp.json();
 }
 
-export async function deleteMessage(
-	channel: string,
-	ts: string,
-): Promise<SlackMessageResponse> {
+export async function deleteMessage(channel: string, ts: string): Promise<SlackMessageResponse> {
 	if (isMessagingDisabled()) {
 		console.warn(`Slack messaging disabled, would delete ${channel}/${ts}`);
 		return { ok: true };
@@ -82,7 +79,7 @@ export async function openDmChannel(slackId: string): Promise<string | null> {
 		},
 	});
 	const data = await resp.json();
-	return data.ok ? data.channel?.id ?? null : null;
+	return data.ok ? (data.channel?.id ?? null) : null;
 }
 
 export async function findAndDeleteMessages(

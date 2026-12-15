@@ -44,10 +44,7 @@ function isRequest(value: unknown): value is JsonRpcRequest {
 	);
 }
 
-async function handleSingle(
-	message: unknown,
-	ctx: ToolContext,
-): Promise<object | null> {
+async function handleSingle(message: unknown, ctx: ToolContext): Promise<object | null> {
 	if (!isRequest(message)) {
 		return error(null, JSON_RPC.invalidRequest, 'Invalid JSON-RPC request.');
 	}
@@ -106,9 +103,7 @@ async function handleSingle(
 				// Expected, user-facing failures come back as a tool error (not a
 				// protocol error) so the model can read and react to them.
 				const message =
-					err instanceof ToolError
-						? err.message
-						: `Internal error running "${name}".`;
+					err instanceof ToolError ? err.message : `Internal error running "${name}".`;
 				if (!(err instanceof ToolError)) {
 					console.error(`[mcp] tool "${name}" failed:`, err);
 				}

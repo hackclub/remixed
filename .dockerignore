@@ -6,4 +6,4 @@ build
 .env.*
 .git
 .gitignore
-npm-debug.log*
+bun-debug.log*

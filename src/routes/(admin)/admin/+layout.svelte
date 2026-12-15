@@ -10,7 +10,7 @@
 		FolderOpen,
 		ScrollText,
 		KeyRound,
-	} from 'lucide-svelte';
+	} from '@lucide/svelte';
 	import type { Component } from 'svelte';
 
 	let { children, data } = $props();

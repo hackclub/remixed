@@ -10,8 +10,8 @@
  *
  * Dry-run by default (prints what it would do). Pass --apply to execute.
  *
- *   POSTGRES_DATABASE_URL=... node scripts/backfill-orphan-approvals.mjs
- *   POSTGRES_DATABASE_URL=... node scripts/backfill-orphan-approvals.mjs --apply
+ *   POSTGRES_DATABASE_URL=... bun scripts/backfill-orphan-approvals.mjs
+ *   POSTGRES_DATABASE_URL=... bun scripts/backfill-orphan-approvals.mjs --apply
  */
 import postgres from 'postgres';
 

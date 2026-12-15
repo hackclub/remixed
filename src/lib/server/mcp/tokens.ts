@@ -64,10 +64,7 @@ export async function authenticateMcpToken(
 	const actual = Buffer.from(tokenHash);
 	if (expected.length !== actual.length || !timingSafeEqual(expected, actual)) return null;
 
-	await db
-		.update(mcpTokens)
-		.set({ lastUsedAt: new Date() })
-		.where(eq(mcpTokens.id, row.token.id));
+	await db.update(mcpTokens).set({ lastUsedAt: new Date() }).where(eq(mcpTokens.id, row.token.id));
 
 	return { tokenId: row.token.id, user: row.user };
 }

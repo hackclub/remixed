@@ -1,6 +1,11 @@
 import { fail } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
-import { createMcpToken, listMcpTokens, revokeMcpToken, deleteMcpToken } from '$lib/server/mcp/tokens';
+import {
+	createMcpToken,
+	listMcpTokens,
+	revokeMcpToken,
+	deleteMcpToken,
+} from '$lib/server/mcp/tokens';
 
 export const load: PageServerLoad = async ({ url }) => {
 	const tokens = await listMcpTokens();

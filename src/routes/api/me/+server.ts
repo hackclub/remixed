@@ -6,7 +6,7 @@ export const GET: RequestHandler = async ({ locals }) => {
 		method: 'POST',
 		headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
 		body: new URLSearchParams({
-			token: env.SLACK_BOT_USER_OAUTH_TOKEN,
+			token: env.SLACK_BOT_USER_OAUTH_TOKEN!,
 			user: locals.user!.slackId!,
 		}),
 	}).then((r) => r.json());
