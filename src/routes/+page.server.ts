@@ -7,14 +7,10 @@ const AUTH_ERRORS: Record<string, string> = {
 	hca_missing_slack: 'Hack Club Auth did not return a Slack ID for this account.',
 	hca_failed: 'Hack Club Auth failed. Try again in a moment.',
 	hackatime_requires_hca: 'Sign in with Hack Club Auth before connecting Hackatime.',
+	program_ended: "Remixed has ended, so we aren't accepting new sign-ups anymore.",
 };
 
-export const load: PageServerLoad = ({ url, cookies, locals }) => {
-	const ref = url.searchParams.get('ref');
-	if (ref) {
-		cookies.set('ref', ref, { path: '/', sameSite: 'lax', maxAge: 60 * 60 * 24 * 30 });
-	}
-
+export const load: PageServerLoad = ({ url, locals }) => {
 	if (locals.user?.accessToken) {
 		throw redirect(307, '/projects');
 	}

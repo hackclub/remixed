@@ -149,11 +149,11 @@
 			<div class="rounded-xl bg-text px-8 py-2 md:px-16">
 				<div class="relative font-jua text-xl md:text-3xl">
 					<span class="text-stroke text-stroke-2 bg-linear-to-r from-[#6EF5FB] to-[#938BEC] p-1">
-						join now!
+						log in
 					</span>
 					<span
 						class="absolute top-0 left-0 bg-linear-to-b from-[#3E236D] to-[#42518E] bg-clip-text p-1 pt-0 text-transparent"
-						>join now!</span
+						>log in</span
 					>
 				</div>
 			</div>
@@ -357,36 +357,9 @@
 </div>
 
 <style>
-	.strip-marquee {
-		display: flex;
-		width: max-content;
-		will-change: transform;
-		animation: strip-marquee-scroll 18s linear infinite;
-	}
-
-	.strip-marquee__segment {
-		flex: 0 0 auto;
-		padding-right: 1em;
-	}
-
-	@keyframes strip-marquee-scroll {
-		from {
-			transform: translateX(-50%);
-		}
-
-		to {
-			transform: translateX(0);
-		}
-	}
-
 	@media (prefers-reduced-motion: reduce) {
 		.hero-copy-pop {
 			animation: none;
-		}
-
-		.strip-marquee {
-			animation: none;
-			transform: translateX(0);
 		}
 	}
 

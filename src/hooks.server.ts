@@ -1,7 +1,7 @@
 import { db } from '$lib/server/db';
 import { users } from '$lib/server/db/schema';
 import { eq } from 'drizzle-orm';
-import { redirect } from '@sveltejs/kit';
+import { error, redirect } from '@sveltejs/kit';
 import type { Handle } from '@sveltejs/kit';
 import { signSession } from '$lib/server/crypto';
 import type { RoleEnumPub } from '$lib';
@@ -24,6 +24,13 @@ const PROTECTED: { [key in RoleEnumPub]: string[] } = {
 };
 
 const HACKATIME_REQUIRED = ['/projects', '/api/hackatime', '/api/project_time', '/api/ship'];
+
+// Remixed has ended, so the site is read-only. We still accept writes on the admin panel
+// (which is already gated by roles above) and on the MCP and Sidekick APIs (which have their
+// own token auth), so that organizers and HQ can close out whatever is left.
+const WRITABLE_AFTER_END = ['/admin', '/api/mcp', '/api/sidekick'];
+
+const READ_ONLY_METHODS = ['GET', 'HEAD', 'OPTIONS'];
 
 export const handle: Handle = async ({ event, resolve }) => {
 	const sessionToken = event.cookies.get('session_token');
@@ -58,6 +65,11 @@ export const handle: Handle = async ({ event, resolve }) => {
 			throw redirect(303, '/');
 		}
 	}
+
+	const isWrite = !READ_ONLY_METHODS.includes(event.request.method);
+	const isWritable = WRITABLE_AFTER_END.some((p) => event.url.pathname.startsWith(p));
+	if (isWrite && !isWritable)
+		error(403, 'Remixed has ended, so projects, ships and orders can no longer be changed.');
 
 	return resolve(event);
 };

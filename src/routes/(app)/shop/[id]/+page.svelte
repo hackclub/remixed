@@ -196,18 +196,9 @@
 									</div>
 								</div>
 
-								<form action="?/placeOrder" method="POST" class="mt-auto">
-									<button
-										type="submit"
-										class="hover-effect-shadow inline-flex w-full cursor-pointer items-center justify-center gap-3 rounded-xl border-4 border-[#8B81FF] bg-text px-8 py-3 text-xl text-[#E2BEFF]"
-									>
-										<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-											<circle cx="12" cy="12" r="11" fill="#E2BEFF"/>
-											<text x="12" y="12" text-anchor="middle" dominant-baseline="central" font-family="Jua" font-size="13" fill="#1B2A42">A</text>
-										</svg>
-										Confirm Order
-									</button>
-								</form>
+								<p class="mt-auto rounded-xl border-4 border-[#8B81FF]/40 px-8 py-3 text-center text-xl text-[#E2BEFF]/60">
+									Remixed has ended, so the shop is closed.
+								</p>
 							{/if}
 						</div>
 					</div>

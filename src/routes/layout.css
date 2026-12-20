@@ -132,6 +132,32 @@ body {
 	transform: translateY(0);
 }
 
+/* ── Scrolling strip text ────────────────────────────────────────────── */
+
+/* The text is rendered twice, back to back, so that scrolling by half of the
+   strip's width loops seamlessly. */
+.strip-marquee {
+	display: flex;
+	width: max-content;
+	will-change: transform;
+	animation: strip-marquee-scroll 18s linear infinite;
+}
+
+.strip-marquee__segment {
+	flex: 0 0 auto;
+	padding-right: 1em;
+}
+
+@keyframes strip-marquee-scroll {
+	from {
+		transform: translateX(-50%);
+	}
+
+	to {
+		transform: translateX(0);
+	}
+}
+
 /* ── Project list scrollbar ──────────────────────────────────────────── */
 
 .project-scroll {
@@ -162,5 +188,10 @@ body {
 		opacity: 1;
 		transform: none;
 		transition: none;
+	}
+
+	.strip-marquee {
+		animation: none;
+		transform: translateX(0);
 	}
 }
