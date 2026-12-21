@@ -4,6 +4,7 @@ import { eq } from 'drizzle-orm';
 import { error, redirect } from '@sveltejs/kit';
 import type { Handle } from '@sveltejs/kit';
 import { signSession } from '$lib/server/crypto';
+import { hasAdminAccess } from '$lib/admin';
 import type { RoleEnumPub } from '$lib';
 
 const PROTECTED: { [key in RoleEnumPub]: string[] } = {
@@ -33,6 +34,10 @@ const WRITABLE_AFTER_END = ['/admin', '/api/mcp', '/api/sidekick'];
 const READ_ONLY_METHODS = ['GET', 'HEAD', 'OPTIONS'];
 
 export const handle: Handle = async ({ event, resolve }) => {
+	// url.pathname keeps percent-encoding that the router decodes, so /%61dmin would slip past it
+	const route = event.route.id?.replace(/\/\([^)]+\)/g, '') ?? '';
+	const inRoutes = (paths: string[]) => paths.some((p) => route === p || route.startsWith(`${p}/`));
+
 	const sessionToken = event.cookies.get('session_token');
 	const userId = sessionToken ? verifySessionToken(sessionToken) : null;
 
@@ -44,7 +49,7 @@ export const handle: Handle = async ({ event, resolve }) => {
 		event.locals.user = null;
 	}
 
-	if (HACKATIME_REQUIRED.some((p) => event.url.pathname.startsWith(p))) {
+	if (inRoutes(HACKATIME_REQUIRED)) {
 		if (!event.locals.user) {
 			throw redirect(303, '/');
 		}
@@ -54,9 +59,14 @@ export const handle: Handle = async ({ event, resolve }) => {
 		}
 	}
 
+	// the admin layout load can't enforce this, clients can skip it with x-sveltekit-invalidated
+	if (inRoutes(['/admin', '/api/admin']) && !hasAdminAccess(event.locals.user?.roles)) {
+		throw redirect(303, '/');
+	}
+
 	const matchedRoles: RoleEnumPub[] = [];
 	for (const role in PROTECTED) {
-		if (PROTECTED[role as RoleEnumPub].some((p) => event.url.pathname.startsWith(p))) {
+		if (inRoutes(PROTECTED[role as RoleEnumPub])) {
 			matchedRoles.push(role as RoleEnumPub);
 		}
 	}
@@ -67,8 +77,7 @@ export const handle: Handle = async ({ event, resolve }) => {
 	}
 
 	const isWrite = !READ_ONLY_METHODS.includes(event.request.method);
-	const isWritable = WRITABLE_AFTER_END.some((p) => event.url.pathname.startsWith(p));
-	if (isWrite && !isWritable)
+	if (isWrite && !inRoutes(WRITABLE_AFTER_END))
 		error(403, 'Remixed has ended, so projects, ships and orders can no longer be changed.');
 
 	return resolve(event);

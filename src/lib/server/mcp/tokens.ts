@@ -41,7 +41,7 @@ export type AuthenticatedToken = {
 
 /**
  * Resolves a bearer token to its owning (acting) user, or null when the token
- * is unknown or revoked. Bumps `lastUsedAt` on success.
+ * is unknown or revoked, or its owner is no longer an organizer. Bumps `lastUsedAt` on success.
  */
 export async function authenticateMcpToken(
 	rawToken: string | null | undefined,
@@ -56,7 +56,7 @@ export async function authenticateMcpToken(
 		.innerJoin(users, eq(mcpTokens.createdByUserId, users.id))
 		.where(eq(mcpTokens.tokenHash, tokenHash));
 
-	if (!row || row.token.revokedAt) return null;
+	if (!row || row.token.revokedAt || !row.user.roles.includes('ORGANIZER')) return null;
 
 	// Constant-time confirmation that the stored hash matches, guarding against
 	// any chance of a partial-hash collision in the index lookup.
