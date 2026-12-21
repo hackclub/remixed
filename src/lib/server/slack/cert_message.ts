@@ -1,4 +1,3 @@
-import { env } from '$env/dynamic/private';
 import { sendMessage } from './send_message';
 
 export async function sendCertMessage(

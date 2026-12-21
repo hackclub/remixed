@@ -1,7 +1,7 @@
 import { fail } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
-import { recordAuditLog } from '$lib/server/audit';
-import { db } from '$lib/server/db';
+import { recordAuditLog } from '#lib/server/audit.ts';
+import { db } from '#lib/server/db/index.ts';
 import {
 	deletedProjects,
 	deletedShips,
@@ -11,10 +11,10 @@ import {
 	shipSuggestions,
 	ships,
 	users,
-} from '$lib/server/db/schema';
+} from '#lib/server/db/schema.ts';
 import { and, eq, inArray, isNull, sql } from 'drizzle-orm';
-import { NOTES_PER_HOUR } from '$lib';
-import { sendUpdatedBalance } from '$lib/server/slack/send_updated_balance';
+import { NOTES_PER_HOUR } from '#lib';
+import { sendUpdatedBalance } from '#lib/server/slack/send_updated_balance.ts';
 
 export const load: PageServerLoad = async ({ locals }) => {
 	const [projectShips, archivedShips, archivedProjects, allUsers] = await Promise.all([

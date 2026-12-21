@@ -1,11 +1,11 @@
-import { db } from '$lib/server/db';
-import { users } from '$lib/server/db/schema';
-import { eq } from 'drizzle-orm';
 import { error, redirect } from '@sveltejs/kit';
-import type { Handle } from '@sveltejs/kit';
-import { signSession } from '$lib/server/crypto';
-import { hasAdminAccess } from '$lib/admin';
-import type { RoleEnumPub } from '$lib';
+import type { Handle } from '@sveltejs/kit/hooks';
+import { db } from '#lib/server/db/index.ts';
+import { users } from '#lib/server/db/schema.ts';
+import { eq } from 'drizzle-orm';
+import { signSession } from '#lib/server/crypto.ts';
+import { hasAdminAccess } from '#lib/admin.ts';
+import type { RoleEnumPub } from '#lib';
 
 const PROTECTED: { [key in RoleEnumPub]: string[] } = {
 	USER: ['/projects', '/api/me', '/api/ship', '/api/project_time'],

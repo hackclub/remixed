@@ -1,5 +1,5 @@
-import { db } from '$lib/server/db';
-import { projects, ships, users } from '$lib/server/db/schema';
+import { db } from '#lib/server/db/index.ts';
+import { projects, ships, users } from '#lib/server/db/schema.ts';
 import { eq, sum, and } from 'drizzle-orm';
 import type { PageServerLoad } from './$types';
 

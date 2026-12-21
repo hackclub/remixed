@@ -12,9 +12,7 @@
 		>
 			<CoverArt src={user.avatarUrl} class="h-16 rounded-full" />
 			<div class="flex flex-col justify-center pr-32">
-				<h2 class="text-2xl">
-					@{user.username}
-				</h2>
+				<h2 class="text-2xl">@{user.username}</h2>
 				<p>{user.notesBalance} notes</p>
 			</div>
 		</a>

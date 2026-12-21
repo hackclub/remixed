@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { styleButton, styleCardInput } from '$lib/styles';
+	import { styleButton, styleCardInput } from '#lib/styles.ts';
 </script>
 
 <label for="addressLine1" class="block font-jua text-xl text-light">Street Address</label>

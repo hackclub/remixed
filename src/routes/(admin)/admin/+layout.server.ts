@@ -1,4 +1,4 @@
-import { getAllowedAdminPages, hasAdminAccess } from '$lib/admin';
+import { getAllowedAdminPages, hasAdminAccess } from '#lib/admin.ts';
 import { redirect } from '@sveltejs/kit';
 import type { LayoutServerLoad } from './$types';
 

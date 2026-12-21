@@ -1,14 +1,14 @@
-import { db } from '$lib/server/db';
-import { projects, shipReviews, ships, users } from '$lib/server/db/schema';
+import { db } from '#lib/server/db/index.ts';
+import { projects, shipReviews, ships, users } from '#lib/server/db/schema.ts';
 import { and, eq, inArray, desc } from 'drizzle-orm';
 import type { Actions, PageServerLoad } from './$types';
-import { decrypt } from '$lib/server/crypto';
+import { decrypt } from '#lib/server/crypto.ts';
 import { fail, isValidationError } from '@sveltejs/kit';
-import { isProjectCategory, validUrl, type ProjectCategory } from '$lib';
-import { getProjects } from '$lib/server/hackatimeProjects';
+import { isProjectCategory, validUrl, type ProjectCategory } from '#lib';
+import { getProjects } from '#lib/server/hackatimeProjects.ts';
 import sanitizeHtml from 'sanitize-html';
 import { marked } from 'marked';
-import { env } from '$env/dynamic/private';
+import { SHIPS_ALLOWED } from '$app/env/private';
 
 export const load: PageServerLoad = async ({ locals, params }) => {
 	const projectId = Number(params.id);
@@ -80,7 +80,7 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 		currentUserId: locals.user?.id,
 		shipHistory,
 		shipFeedback,
-		shipsAllowed: env.SHIPS_ALLOWED === 'true',
+		shipsAllowed: SHIPS_ALLOWED === 'true',
 	};
 };
 
@@ -133,7 +133,7 @@ export const actions: Actions = {
 			.where(eq(projects.id, projectId));
 	},
 	ship: async ({ locals, params }) => {
-		if (env.SHIPS_ALLOWED !== 'true') return fail(403, { error: 'Shipping is not enabled' });
+		if (SHIPS_ALLOWED !== 'true') return fail(403, { error: 'Shipping is not enabled' });
 		if (!locals.user) return fail(401, { error: 'Unauthorized' });
 		const projectId = Number(params.id);
 		const [project] = await db.select().from(projects).where(eq(projects.id, projectId));

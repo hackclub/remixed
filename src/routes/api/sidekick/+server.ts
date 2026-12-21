@@ -1,6 +1,5 @@
-import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { db } from '$lib/server/db';
+import { db } from '#lib/server/db/index.ts';
 import {
 	projects,
 	ships,
@@ -9,14 +8,14 @@ import {
 	users,
 	shopItems,
 	orders,
-} from '$lib/server/db/schema';
+} from '#lib/server/db/schema.ts';
 import { eq, and, sql, desc, asc, inArray, or, ilike, count, isNull, isNotNull } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/pg-core';
-import { env } from '$env/dynamic/private';
-import { decrypt } from '$lib/server/crypto';
-import { performReviewAction, performUpdateReview } from '$lib/server/reviews';
-import { HackatimeClient } from '$lib/server/hackatime';
-import { MIN_NOTES_PER_HOUR, MAX_NOTES_PER_HOUR, NOTES_PER_HOUR } from '$lib';
+import { SIDEKICK_SECRET } from '$app/env/private';
+import { decrypt } from '#lib/server/crypto.ts';
+import { performReviewAction, performUpdateReview } from '#lib/server/reviews.ts';
+import { HackatimeClient } from '#lib/server/hackatime.ts';
+import { MIN_NOTES_PER_HOUR, MAX_NOTES_PER_HOUR, NOTES_PER_HOUR } from '#lib';
 
 const VERSION = '1.0.0';
 
@@ -36,7 +35,7 @@ const APPROVE_FIELDS = [
 ];
 
 function err(status: number, error: string, message: string) {
-	return json({ error, message }, { status });
+	return Response.json({ error, message }, { status });
 }
 
 function mapShipStatus(status: string): 'pending' | 'pending_hq' | 'approved' | 'rejected' {
@@ -278,7 +277,7 @@ async function resolveHackatimeIds(
 }
 
 async function healthCheck() {
-	return json({ ok: true, version: VERSION });
+	return Response.json({ ok: true, version: VERSION });
 }
 
 async function getProgramStats() {
@@ -288,20 +287,18 @@ async function getProgramStats() {
 		.where(
 			sql`EXISTS (SELECT 1 FROM ships WHERE ships.project_id = projects.id AND ships.status = 'PENDING')`,
 		);
-
 	const [pendingHq] = await db
 		.select({ count: count() })
 		.from(projects)
 		.where(
 			sql`EXISTS (SELECT 1 FROM ships WHERE ships.project_id = projects.id AND ships.status = 'REVIEWER_APPROVED')`,
 		);
-
 	const [pendingFulfillment] = await db
 		.select({ count: count() })
 		.from(orders)
 		.where(eq(orders.status, 'PENDING'));
 
-	return json({
+	return Response.json({
 		pendingReviewCount: pendingReview.count,
 		pendingHqCount: pendingHq.count,
 		pendingFulfillmentCount: pendingFulfillment.count,
@@ -339,7 +336,6 @@ async function fetchProjects(input: { status?: string; cursor?: string; limit?: 
 	];
 
 	const whereClause = conditions.length > 0 ? and(...conditions) : undefined;
-
 	const [totalResult] = await db
 		.select({ count: count() })
 		.from(projects)
@@ -362,7 +358,7 @@ async function fetchProjects(input: { status?: string; cursor?: string; limit?: 
 		.limit(limit);
 
 	if (projectRows.length === 0) {
-		return json({ projects: [], totalCount: totalResult.count });
+		return Response.json({ projects: [], totalCount: totalResult.count });
 	}
 
 	await resolveHackatimeIds(projectRows);
@@ -392,7 +388,7 @@ async function fetchProjects(input: { status?: string; cursor?: string; limit?: 
 	const lastId = projectRows[projectRows.length - 1].project.id;
 	const hasMore = projectRows.length === limit;
 
-	return json({
+	return Response.json({
 		projects: formatted,
 		...(hasMore ? { nextCursor: String(lastId) } : {}),
 		totalCount: totalResult.count,
@@ -430,7 +426,7 @@ async function fetchProjectDetail(input: { projectId: string }) {
 		.map((s) => s.id);
 	const reviewerApprovals = await fetchReviewerApprovals(reviewerApprovedIds);
 
-	return json(formatProject(row.project, row.user, projectShips, reviewerApprovals));
+	return Response.json(formatProject(row.project, row.user, projectShips, reviewerApprovals));
 }
 
 async function fetchProjectTimeline(input: { projectId: string }) {
@@ -445,7 +441,7 @@ async function fetchProjectTimeline(input: { projectId: string }) {
 		.where(and(eq(ships.projectId, projectId), sql`${ships.status} != 'CANCELLED'`))
 		.orderBy(asc(ships.submittedAt));
 
-	if (projectShips.length === 0) return json({ events: [] });
+	if (projectShips.length === 0) return Response.json({ events: [] });
 
 	const [projectAuthor] = await db
 		.select({ slackId: users.slackId })
@@ -556,7 +552,7 @@ async function fetchProjectTimeline(input: { projectId: string }) {
 		(a, b) => new Date(a.timestamp as string).getTime() - new Date(b.timestamp as string).getTime(),
 	);
 
-	return json({ events });
+	return Response.json({ events });
 }
 
 async function submitReviewAction(input: {
@@ -599,9 +595,9 @@ async function submitReviewAction(input: {
 	if (!result.ok) return err(result.status, result.error, result.message);
 
 	if (result.data.reversedNotes !== undefined) {
-		return json({ success: true, reversedNotes: result.data.reversedNotes });
+		return Response.json({ success: true, reversedNotes: result.data.reversedNotes });
 	}
-	return json({ success: true, event: result.data.event });
+	return Response.json({ success: true, event: result.data.event });
 }
 
 async function updateReviewAction(input: {
@@ -629,12 +625,12 @@ async function updateReviewAction(input: {
 	});
 
 	if (!result.ok) return err(result.status, result.error, result.message);
-	return json({ success: true });
+	return Response.json({ success: true });
 }
 
 async function fetchShopItems() {
 	const items = await db.select().from(shopItems).orderBy(asc(shopItems.id));
-	return json({ items: items.map(formatShopItem) });
+	return Response.json({ items: items.map(formatShopItem) });
 }
 
 async function fetchOrders(input: {
@@ -726,7 +722,7 @@ async function fetchOrders(input: {
 	const hasMore = rows.length === limit;
 	const lastId = rows.length > 0 ? rows[rows.length - 1].order.id : null;
 
-	return json({
+	return Response.json({
 		orders: formattedOrders,
 		items: itemsMap,
 		...(hasMore && lastId ? { nextCursor: String(lastId) } : {}),
@@ -757,7 +753,7 @@ async function fetchOrderDetail(input: { orderId: string }) {
 	const o = formatOrder(row.order, row.user);
 	if (item) o.totalPrice = item.cost;
 
-	return json({
+	return Response.json({
 		order: o,
 		item: item ? formatShopItem(item) : null,
 	});
@@ -772,7 +768,7 @@ async function revealOrderAddress(input: { orderId: string }) {
 	const firstName = nameParts[0] ?? '';
 	const lastName = nameParts.slice(1).join(' ') || '';
 
-	return json({
+	return Response.json({
 		firstName,
 		lastName,
 		line1: decrypt(order.addressLine1),
@@ -802,7 +798,7 @@ async function updateOrderStatus(input: {
 
 	await db.update(orders).set(updates).where(eq(orders.id, id));
 
-	return json({ success: true });
+	return Response.json({ success: true });
 }
 
 async function updateOrderFields(input: {
@@ -824,7 +820,7 @@ async function updateOrderFields(input: {
 		await db.update(orders).set(updates).where(eq(orders.id, id));
 	}
 
-	return json({ success: true });
+	return Response.json({ success: true });
 }
 
 async function updateItemFields(input: { itemId: string; fulfillerContext?: string }) {
@@ -839,12 +835,12 @@ async function updateItemFields(input: { itemId: string; fulfillerContext?: stri
 			.where(eq(shopItems.id, id));
 	}
 
-	return json({ success: true });
+	return Response.json({ success: true });
 }
 
 export const POST: RequestHandler = async ({ request }) => {
 	const authHeader = request.headers.get('Authorization');
-	if (!env.SIDEKICK_SECRET || authHeader !== `Bearer ${env.SIDEKICK_SECRET}`) {
+	if (!SIDEKICK_SECRET || authHeader !== `Bearer ${SIDEKICK_SECRET}`) {
 		return err(401, 'UNAUTHORIZED', 'Invalid or missing secret.');
 	}
 

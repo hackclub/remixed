@@ -1,4 +1,4 @@
-import { env } from '$env/dynamic/private';
+import { AIRTABLE_BASE_ID, AIRTABLE_TABLE_ID, AIRTABLE_PAT } from '$app/env/private';
 
 type AirtableShipRecord = {
 	codeUrl: string | null;
@@ -21,9 +21,9 @@ type AirtableShipRecord = {
 };
 
 export async function createAirtableShipRecord(record: AirtableShipRecord): Promise<void> {
-	const baseId = env.AIRTABLE_BASE_ID;
-	const tableId = env.AIRTABLE_TABLE_ID;
-	const pat = env.AIRTABLE_PAT;
+	const baseId = AIRTABLE_BASE_ID;
+	const tableId = AIRTABLE_TABLE_ID;
+	const pat = AIRTABLE_PAT;
 
 	if (!baseId || !tableId || !pat) {
 		console.warn('Airtable not configured, skipping record creation');

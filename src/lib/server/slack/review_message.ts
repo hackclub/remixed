@@ -1,10 +1,10 @@
 import { sendMessage, editMessage } from './send_message';
-import { env } from '$env/dynamic/private';
+import { BASE_URL } from '$app/env/private';
 
 type ReviewDMResult = { ts?: string; channel?: string };
 
 function projectLink(projectName: string, projectId: number): string {
-	const baseUrl = env.BASE_URL || 'https://remixed.hackclub.com';
+	const baseUrl = BASE_URL || 'https://remixed.hackclub.com';
 	return `<${baseUrl}/projects/${projectId}|${projectName}>`;
 }
 

@@ -1,5 +1,5 @@
-import { db } from '$lib/server/db';
-import { orders, shopItems } from '$lib/server/db/schema';
+import { db } from '#lib/server/db/index.ts';
+import { orders, shopItems } from '#lib/server/db/schema.ts';
 import { eq } from 'drizzle-orm';
 import type { PageServerLoad } from './$types';
 

@@ -29,25 +29,25 @@
 	);
 </script>
 
-<svelte:head><title>MCP Tokens — Admin</title></svelte:head>
+<svelte:head>
+	<title>MCP Tokens — Admin</title>
+</svelte:head>
 
 <div class="space-y-6">
 	<div class="flex items-center justify-between">
 		<div>
-			<h1 class="text-xl font-bold flex items-center gap-2">
-				<KeyRound size={20} /> Admin MCP
-			</h1>
-			<p class="text-sm text-base-content/60 mt-1">
+			<h1 class="flex items-center gap-2 text-xl font-bold"><KeyRound size={20} /> Admin MCP</h1>
+			<p class="text-base-content/60 mt-1 text-sm">
 				Create bearer tokens to connect Claude Code (or any MCP client) to the admin API.
 			</p>
 		</div>
-		<span class="text-sm text-base-content/50">{data.tokens.length} tokens</span>
+		<span class="text-base-content/50 text-sm">{data.tokens.length} tokens</span>
 	</div>
 
-	<div class="rounded-box border border-base-300 bg-base-100 p-4 space-y-2">
+	<div class="rounded-box border-base-300 bg-base-100 space-y-2 border p-4">
 		<div class="text-sm font-semibold">Endpoint</div>
-		<code class="text-xs break-all bg-base-200 rounded px-2 py-1 inline-block">{data.mcpUrl}</code>
-		<p class="text-xs text-base-content/60">
+		<code class="bg-base-200 inline-block rounded px-2 py-1 text-xs break-all">{data.mcpUrl}</code>
+		<p class="text-base-content/60 text-xs">
 			A token acts as <span class="font-semibold">your</span> admin account — every write is
 			recorded in the audit log under whoever created the token.
 		</p>
@@ -58,19 +58,19 @@
 			<div class="font-semibold">
 				Token “{form.created.name}” created — copy it now, it won't be shown again.
 			</div>
-			<div class="flex items-center gap-2 w-full">
-				<code class="text-xs break-all bg-base-100 text-base-content rounded px-2 py-1 flex-1"
-					>{form.created.token}</code
-				>
+			<div class="flex w-full items-center gap-2">
+				<code class="bg-base-100 text-base-content flex-1 rounded px-2 py-1 text-xs break-all">
+					{form.created.token}
+				</code>
 				<button type="button" class="btn btn-sm" onclick={() => copyToken(form!.created!.token)}>
 					{#if copied}<Check size={14} /> Copied{:else}<Copy size={14} /> Copy{/if}
 				</button>
 			</div>
 			<div class="w-full">
-				<div class="text-xs font-semibold mb-1">Add to Claude Code:</div>
-				<code class="text-xs break-all bg-base-100 text-base-content rounded px-2 py-1 block"
-					>{claudeCommand}</code
-				>
+				<div class="mb-1 text-xs font-semibold">Add to Claude Code:</div>
+				<code class="bg-base-100 text-base-content block rounded px-2 py-1 text-xs break-all">
+					{claudeCommand}
+				</code>
 			</div>
 		</div>
 	{/if}
@@ -97,8 +97,8 @@
 		<button type="submit" class="btn btn-primary btn-sm">Create token</button>
 	</form>
 
-	<div class="overflow-x-auto rounded-box border border-base-300 bg-base-100">
-		<table class="table table-sm table-zebra">
+	<div class="rounded-box border-base-300 bg-base-100 overflow-x-auto border">
+		<table class="table-sm table-zebra table">
 			<thead>
 				<tr>
 					<th>Name</th>
@@ -130,11 +130,7 @@
 								{#if !token.revokedAt}
 									<form method="POST" action="?/revoke" use:enhance>
 										<input type="hidden" name="id" value={token.id} />
-										<button
-											type="submit"
-											class="btn btn-ghost btn-xs text-warning"
-											title="Revoke"
-										>
+										<button type="submit" class="btn btn-ghost btn-xs text-warning" title="Revoke">
 											<Ban size={14} />
 										</button>
 									</form>
@@ -150,7 +146,7 @@
 					</tr>
 				{:else}
 					<tr>
-						<td colspan="7" class="text-center text-base-content/50 py-6">
+						<td colspan="7" class="text-base-content/50 py-6 text-center">
 							No tokens yet. Create one above to connect an MCP client.
 						</td>
 					</tr>

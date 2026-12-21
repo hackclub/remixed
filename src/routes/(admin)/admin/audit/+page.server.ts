@@ -1,5 +1,5 @@
-import { db } from '$lib/server/db';
-import { auditLogs, users } from '$lib/server/db/schema';
+import { db } from '#lib/server/db/index.ts';
+import { auditLogs, users } from '#lib/server/db/schema.ts';
 import { desc, eq } from 'drizzle-orm';
 import type { PageServerLoad } from './$types';
 

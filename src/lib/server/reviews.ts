@@ -1,4 +1,4 @@
-import { db } from '$lib/server/db';
+import { db } from '#lib/server/db/index.ts';
 import {
 	projects,
 	ships,
@@ -6,15 +6,19 @@ import {
 	shipSuggestions,
 	users,
 	notesLedger,
-} from '$lib/server/db/schema';
+} from '#lib/server/db/schema.ts';
 import { eq, and, sql, desc, isNull } from 'drizzle-orm';
-import { decrypt } from '$lib/server/crypto';
-import { recordAuditLog } from '$lib/server/audit';
-import { NOTES_PER_HOUR, MIN_NOTES_PER_HOUR, MAX_NOTES_PER_HOUR, formatHours } from '$lib';
-import { sendReviewDM } from '$lib/server/slack/review_message';
-import { sendUpdatedBalance } from '$lib/server/slack/send_updated_balance';
-import { sendMessage, deleteMessage, findAndDeleteMessages } from '$lib/server/slack/send_message';
-import { createAirtableShipRecord, extractGithubUsername } from '$lib/server/airtable';
+import { decrypt } from '#lib/server/crypto.ts';
+import { recordAuditLog } from '#lib/server/audit.ts';
+import { NOTES_PER_HOUR, MIN_NOTES_PER_HOUR, MAX_NOTES_PER_HOUR, formatHours } from '#lib';
+import { sendReviewDM } from '#lib/server/slack/review_message.ts';
+import { sendUpdatedBalance } from '#lib/server/slack/send_updated_balance.ts';
+import {
+	sendMessage,
+	deleteMessage,
+	findAndDeleteMessages,
+} from '#lib/server/slack/send_message.ts';
+import { createAirtableShipRecord, extractGithubUsername } from '#lib/server/airtable.ts';
 
 const decryptOrNull = (val: string | null) => (val ? decrypt(val) : null);
 
@@ -648,7 +652,7 @@ export async function performUpdateReview(
 	await db.update(shipReviews).set(updates).where(eq(shipReviews.id, review.id));
 
 	if (review.slackMessageTs && review.slackChannelId && input.feedbackMessage) {
-		const { editReviewDM } = await import('$lib/server/slack/review_message');
+		const { editReviewDM } = await import('#lib/server/slack/review_message.ts');
 		const [shipInfo] = await db
 			.select({ project: projects })
 			.from(ships)

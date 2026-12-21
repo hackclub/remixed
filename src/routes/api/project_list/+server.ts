@@ -1,5 +1,5 @@
-import { db } from '$lib/server/db';
-import { projects, ships } from '$lib/server/db/schema';
+import { db } from '#lib/server/db/index.ts';
+import { projects, ships } from '#lib/server/db/schema.ts';
 import { eq } from 'drizzle-orm';
 import type { RequestHandler } from './$types';
 

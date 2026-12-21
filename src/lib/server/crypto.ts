@@ -1,21 +1,21 @@
 import { createCipheriv, createDecipheriv, createHmac, randomBytes } from 'crypto';
-import { env } from '$env/dynamic/private';
+import { ENCRYPTION_KEY, SESSION_SECRET } from '$app/env/private';
 
 // node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 function getEncryptionKey() {
-	if (!env.ENCRYPTION_KEY) {
+	if (!ENCRYPTION_KEY) {
 		throw new Error('ENCRYPTION_KEY is required');
 	}
 
-	return Buffer.from(env.ENCRYPTION_KEY, 'hex');
+	return Buffer.from(ENCRYPTION_KEY, 'hex');
 }
 
 function getSessionSecret() {
-	if (!env.SESSION_SECRET) {
+	if (!SESSION_SECRET) {
 		throw new Error('SESSION_SECRET is required');
 	}
 
-	return env.SESSION_SECRET;
+	return SESSION_SECRET;
 }
 
 export function encrypt(plaintext: string): string {

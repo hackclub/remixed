@@ -1,7 +1,7 @@
 import { createHash, randomBytes, timingSafeEqual } from 'crypto';
 import { eq, isNull, and, desc } from 'drizzle-orm';
-import { db } from '$lib/server/db';
-import { mcpTokens, users } from '$lib/server/db/schema';
+import { db } from '#lib/server/db/index.ts';
+import { mcpTokens, users } from '#lib/server/db/schema.ts';
 
 const TOKEN_PREFIX = 'rmx_mcp_';
 

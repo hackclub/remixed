@@ -1,4 +1,4 @@
-import { env } from '$env/dynamic/private';
+import { SLACK_BOT_USER_OAUTH_TOKEN } from '$app/env/private';
 import type { RequestHandler } from './$types';
 
 export const GET: RequestHandler = async ({ locals }) => {
@@ -6,7 +6,7 @@ export const GET: RequestHandler = async ({ locals }) => {
 		method: 'POST',
 		headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
 		body: new URLSearchParams({
-			token: env.SLACK_BOT_USER_OAUTH_TOKEN!,
+			token: SLACK_BOT_USER_OAUTH_TOKEN!,
 			user: locals.user!.slackId!,
 		}),
 	}).then((r) => r.json());

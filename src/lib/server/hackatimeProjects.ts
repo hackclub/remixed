@@ -1,7 +1,7 @@
 import { eq } from 'drizzle-orm';
 import { db } from './db';
 import { projects } from './db/schema';
-import { env } from '$env/dynamic/private';
+import { HACKATIME_START_DATE } from '$app/env/private';
 import { HackatimeClient } from './hackatime';
 
 export async function getProjects(userId: number, accessToken: string) {
@@ -11,7 +11,7 @@ export async function getProjects(userId: number, accessToken: string) {
 		.where(eq(projects.userId, userId));
 
 	const hackatime = new HackatimeClient(accessToken);
-	const startParams = env.HACKATIME_START_DATE ? { start: env.HACKATIME_START_DATE } : undefined;
+	const startParams = HACKATIME_START_DATE ? { start: HACKATIME_START_DATE } : undefined;
 
 	// First pass: get all project names (list endpoint doesn't include total_seconds)
 	const { projects: projectList } = await hackatime.getProjects(startParams);

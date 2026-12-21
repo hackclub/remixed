@@ -1,7 +1,7 @@
-import { isProjectCategory, type ProjectCategory } from '$lib';
-import { recordAuditLog } from '$lib/server/audit';
-import { db } from '$lib/server/db';
-import { deletedProjects, deletedShips, projects, ships, users } from '$lib/server/db/schema';
+import { isProjectCategory, type ProjectCategory } from '#lib';
+import { recordAuditLog } from '#lib/server/audit.ts';
+import { db } from '#lib/server/db/index.ts';
+import { deletedProjects, deletedShips, projects, ships, users } from '#lib/server/db/schema.ts';
 import { eq } from 'drizzle-orm';
 import { fail } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';

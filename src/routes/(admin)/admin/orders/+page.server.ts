@@ -1,9 +1,9 @@
-import { recordAuditLog } from '$lib/server/audit';
-import { db } from '$lib/server/db';
-import { orders, shopItems, users } from '$lib/server/db/schema';
+import { recordAuditLog } from '#lib/server/audit.ts';
+import { db } from '#lib/server/db/index.ts';
+import { orders, shopItems, users } from '#lib/server/db/schema.ts';
 import { eq } from 'drizzle-orm';
 import type { Actions, PageServerLoad } from './$types';
-import { decrypt } from '$lib/server/crypto';
+import { decrypt } from '#lib/server/crypto.ts';
 
 async function getOrdersByStatus(status: 'PENDING' | 'FULFILLED') {
 	const itemOrders = await db

@@ -1,5 +1,5 @@
 import { and, asc, count, desc, eq, ilike, inArray, or, sql } from 'drizzle-orm';
-import { db } from '$lib/server/db';
+import { db } from '#lib/server/db/index.ts';
 import {
 	auditLogs,
 	deletedProjects,
@@ -13,13 +13,13 @@ import {
 	ships,
 	shopItems,
 	users,
-} from '$lib/server/db/schema';
-import { decrypt } from '$lib/server/crypto';
-import { recordAuditLog } from '$lib/server/audit';
-import { performReviewAction, performUpdateReview } from '$lib/server/reviews';
-import { sendShopMessage } from '$lib/server/slack/shop_message';
-import { getProjects as getHackatimeProjects } from '$lib/server/hackatimeProjects';
-import { isProjectCategory, type ProjectCategory, type RoleEnumPub } from '$lib';
+} from '#lib/server/db/schema.ts';
+import { decrypt } from '#lib/server/crypto.ts';
+import { recordAuditLog } from '#lib/server/audit.ts';
+import { performReviewAction, performUpdateReview } from '#lib/server/reviews.ts';
+import { sendShopMessage } from '#lib/server/slack/shop_message.ts';
+import { getProjects as getHackatimeProjects } from '#lib/server/hackatimeProjects.ts';
+import { isProjectCategory, type ProjectCategory, type RoleEnumPub } from '#lib';
 
 export type ToolContext = {
 	/** The admin whose token is making the call; the actor for audit logs. */

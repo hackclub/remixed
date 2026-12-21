@@ -1,9 +1,9 @@
 <script lang="ts">
-	import CrunchCard from '$lib/CrunchCard.svelte';
-	import BoldText from '$lib/BoldText.svelte';
-	import FAQCard from '$lib/FAQCard.svelte';
-	import AnimatedSentence from '$lib/AnimatedSentence.svelte';
-	import { blockReveal, wordReveal } from '$lib/actions/reveal.js';
+	import CrunchCard from '#lib/CrunchCard.svelte';
+	import BoldText from '#lib/BoldText.svelte';
+	import FAQCard from '#lib/FAQCard.svelte';
+	import AnimatedSentence from '#lib/AnimatedSentence.svelte';
+	import { blockReveal, wordReveal } from '#lib/actions/reveal.js';
 	import { onMount } from 'svelte';
 
 	let { data } = $props();
@@ -153,8 +153,9 @@
 					</span>
 					<span
 						class="absolute top-0 left-0 bg-linear-to-b from-[#3E236D] to-[#42518E] bg-clip-text p-1 pt-0 text-transparent"
-						>log in</span
 					>
+						log in
+					</span>
 				</div>
 			</div>
 		</a>
@@ -299,12 +300,11 @@
 				<div use:blockReveal={1}>
 					<FAQCard title="How do I track my time?">
 						<p class="font-jua text-xl text-light">
-							We use our very own <a href="https://hackatime.hackclub.com/" class="text-[#81E2E1]"
-								>Hackatime</a
-							>
+							We use our very own
+							<a href="https://hackatime.hackclub.com/" class="text-[#81E2E1]">Hackatime</a>
 							and
-							<a href="https://lapse.hackclub.com/" class="text-[#81E2E1]">Lapse</a> to track your time!
-							The more time you spend, the more notes you get.
+							<a href="https://lapse.hackclub.com/" class="text-[#81E2E1]">Lapse</a> to track your
+							time! The more time you spend, the more notes you get.
 						</p>
 					</FAQCard>
 				</div>
@@ -312,10 +312,10 @@
 					<FAQCard title="Is this legit?">
 						<p class="font-jua text-xl text-light">
 							Yep! Hack Club has ran many different programs before, partnering with
-							<a href="https://www.amd.com/en.html" class="text-[#81E2E1]"> AMD </a>,
-							<a href="https://opensauce.com/" class="text-[#81E2E1]"> Open Sauce </a>,
-							<a href="https://github.com/" class="text-[#81E2E1]"> GitHub </a>, and
-							<a href="https://hackclub.com/philanthropy/" class="text-[#81E2E1]"> many more </a>.
+							<a href="https://www.amd.com/en.html" class="text-[#81E2E1]">AMD</a>,
+							<a href="https://opensauce.com/" class="text-[#81E2E1]">Open Sauce</a>,
+							<a href="https://github.com/" class="text-[#81E2E1]">GitHub</a>, and
+							<a href="https://hackclub.com/philanthropy/" class="text-[#81E2E1]">many more</a>.
 						</p>
 					</FAQCard>
 				</div>
@@ -338,19 +338,17 @@
 		<div class="relative mx-auto max-w-5xl p-16 pt-28 pb-32">
 			<h1 class="mb-8 font-jua text-4xl text-light" use:wordReveal>
 				A project by
-				<BoldText stroke="2">Hack Club</BoldText>, built by
-				<BoldText stroke="2">kc</BoldText>,
-				<BoldText stroke="2">fireentity</BoldText>,
-				<BoldText stroke="2">swn</BoldText>,
-				<BoldText stroke="2">ascpixi</BoldText>, and
-				<BoldText stroke="2">Shuflduf</BoldText>.
+				<BoldText stroke="2">Hack Club</BoldText>, built by <BoldText stroke="2">kc</BoldText>,
+				<BoldText stroke="2">fireentity</BoldText>, <BoldText stroke="2">swn</BoldText>,
+				<BoldText stroke="2">ascpixi</BoldText>, and <BoldText stroke="2">Shuflduf</BoldText>.
 			</h1>
 			<p class="font-jua text-xl text-light" style="--word-stagger: 15ms" use:wordReveal>
 				Hack Club is a 501(c)(3) nonprofit and network of 60k+ technical high schoolers. We believe
 				you learn best by building so we're creating community and providing grants so you can make
 				awesome projects. In the past few years, we've partnered with GitHub to run Summer of
 				Making, hosted the world's longest hackathon on land, and ran Canada's largest high school
-				hackathon. <br /><br /> At Hack Club, students aren't just learning, they're shipping.
+				hackathon. <br /><br />
+				At Hack Club, students aren't just learning, they're shipping.
 			</p>
 		</div>
 	</div>

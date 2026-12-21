@@ -1,4 +1,4 @@
-import { env } from '$env/dynamic/private';
+import { SHOP_UPDATES_CHANNEL_ID } from '$app/env/private';
 import { sendMessage } from './send_message';
 
 export async function sendShopMessage(previousItem: any | null, newItem: any | null) {
@@ -33,7 +33,7 @@ export async function sendShopMessage(previousItem: any | null, newItem: any | n
 			message += `Image: _${nullImage(previousItem.imageUrl, 'Previous')} -> ${nullImage(newItem.imageUrl, 'New')}_\n`;
 		}
 	}
-	await sendMessage(env.SHOP_UPDATES_CHANNEL_ID, message);
+	await sendMessage(SHOP_UPDATES_CHANNEL_ID, message);
 	return;
 }
 

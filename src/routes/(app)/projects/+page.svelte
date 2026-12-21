@@ -1,9 +1,9 @@
 <script lang="ts">
-	import Sidebar from '$lib/Sidebar.svelte';
-	import PageHeader from '$lib/PageHeader.svelte';
-	import ProjectCard from '$lib/ProjectCard.svelte';
+	import Sidebar from '#lib/Sidebar.svelte';
+	import PageHeader from '#lib/PageHeader.svelte';
+	import ProjectCard from '#lib/ProjectCard.svelte';
 	import { onMount } from 'svelte';
-	import { styleButton, styleH1 } from '$lib/styles';
+	import { styleButton, styleH1 } from '#lib/styles.ts';
 	import { fly } from 'svelte/transition';
 
 	let { data } = $props();
@@ -41,10 +41,7 @@
 	<title>Projects - Remixed</title>
 </svelte:head>
 
-<PageHeader
-	title="Projects"
-	subtitle="Remixed has ended, but your projects will stay here!"
-/>
+<PageHeader title="Projects" subtitle="Remixed has ended, but your projects will stay here!" />
 
 <div class="relative z-2 flex h-screen w-screen flex-col items-center justify-center pt-40">
 	<div class="flex items-center">

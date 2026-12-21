@@ -1,9 +1,9 @@
-import { recordAuditLog } from '$lib/server/audit';
-import { db } from '$lib/server/db';
-import { orders } from '$lib/server/db/schema';
+import { recordAuditLog } from '#lib/server/audit.ts';
+import { db } from '#lib/server/db/index.ts';
+import { orders } from '#lib/server/db/schema.ts';
 import { eq } from 'drizzle-orm';
 import type { RequestHandler } from './$types';
-import { decrypt } from '$lib/server/crypto';
+import { decrypt } from '#lib/server/crypto.ts';
 
 export const GET: RequestHandler = async ({ url, locals }) => {
 	const orderId = Number(url.searchParams.get('id'));

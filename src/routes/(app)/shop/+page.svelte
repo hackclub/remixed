@@ -1,7 +1,7 @@
 <script lang="ts">
-	import BoldText from '$lib/BoldText.svelte';
-	import Note from '$lib/Note.svelte';
-	import PageHeader from '$lib/PageHeader.svelte';
+	import BoldText from '#lib/BoldText.svelte';
+	import Note from '#lib/Note.svelte';
+	import PageHeader from '#lib/PageHeader.svelte';
 	import { onMount } from 'svelte';
 
 	let shopItems: any[] = $state([]);
@@ -62,7 +62,9 @@
 	let groupedItems = $derived(groupByCategory(shopItems));
 	let categories = $derived(Object.keys(groupedItems).sort());
 
-	let visibleGroups = $derived(activeCategory ? { [activeCategory]: groupedItems[activeCategory] ?? [] } : groupedItems);
+	let visibleGroups = $derived(
+		activeCategory ? { [activeCategory]: groupedItems[activeCategory] ?? [] } : groupedItems,
+	);
 	let visibleCategories = $derived(activeCategory ? [activeCategory] : categories);
 </script>
 
@@ -72,16 +74,32 @@
 
 <PageHeader title="Shop" subtitle="Spend your notes on rewards for the projects you ship.">
 	{#snippet description()}
-		<div class="flex items-center rounded-2xl border-4 border-[#8B81FF] bg-[#1B2A42] px-4 py-2 text-lg text-[#E2BEFF]">
-			{data.user?.notesBalance ?? 0}<span style="filter: brightness(0) saturate(100%) invert(80%) sepia(37%) saturate(392%) hue-rotate(215deg) brightness(105%)"><Note /></span>
+		<div
+			class="flex items-center rounded-2xl border-4 border-[#8B81FF] bg-[#1B2A42] px-4 py-2 text-lg text-[#E2BEFF]"
+		>
+			{data.user?.notesBalance ?? 0}<span
+				style="filter: brightness(0) saturate(100%) invert(80%) sepia(37%) saturate(392%) hue-rotate(215deg) brightness(105%)"
+			>
+				<Note />
+			</span>
 		</div>
 		<a
 			href="/shop/orders"
 			class="hover-effect-shadow inline-flex cursor-pointer items-center gap-2 rounded-xl border-4 border-[#8B81FF] bg-text px-5 py-2 text-lg text-[#E2BEFF]"
 		>
 			<svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-				<circle cx="10" cy="10" r="9" fill="#E2BEFF"/>
-				<text x="10" y="10" text-anchor="middle" dominant-baseline="central" font-family="Jua" font-size="11" fill="#1B2A42">B</text>
+				<circle cx="10" cy="10" r="9" fill="#E2BEFF" />
+				<text
+					x="10"
+					y="10"
+					text-anchor="middle"
+					dominant-baseline="central"
+					font-family="Jua"
+					font-size="11"
+					fill="#1B2A42"
+				>
+					B
+				</text>
 			</svg>
 			Orders
 		</a>
@@ -89,11 +107,10 @@
 </PageHeader>
 
 <div class="relative z-2 flex min-h-screen w-full flex-col items-center px-4 pt-56 pb-40 sm:px-8">
-
 	<!-- Category tab navigation -->
 	{#if categories.length > 1}
 		<div
-			class="no-scrollbar mb-8 flex w-full max-w-[90rem] gap-2 overflow-x-auto pt-2 pb-2 block-reveal"
+			class="no-scrollbar block-reveal mb-8 flex w-full max-w-[90rem] gap-2 overflow-x-auto pt-2 pb-2"
 			class:revealed={mounted}
 			style="--block-i:0; --block-stagger:100ms"
 		>
@@ -101,8 +118,8 @@
 				onclick={() => (activeCategory = null)}
 				class="hover-effect-shadow shrink-0 cursor-pointer rounded-xl border-4 px-5 py-2 font-jua text-lg transition-colors
 					{activeCategory === null
-						? 'border-primary bg-primary text-text'
-						: 'border-[#8B81FF] bg-text text-[#E2BEFF]'}"
+					? 'border-primary bg-primary text-text'
+					: 'border-[#8B81FF] bg-text text-[#E2BEFF]'}"
 			>
 				All
 			</button>
@@ -111,8 +128,8 @@
 					onclick={() => (activeCategory = activeCategory === cat ? null : cat)}
 					class="hover-effect-shadow shrink-0 cursor-pointer rounded-xl border-4 px-5 py-2 font-jua text-lg transition-colors
 						{activeCategory === cat
-							? 'border-secondary bg-secondary text-text'
-							: 'border-[#8B81FF] bg-text text-[#E2BEFF]'}"
+						? 'border-secondary bg-secondary text-text'
+						: 'border-[#8B81FF] bg-text text-[#E2BEFF]'}"
 				>
 					{cat}
 				</button>
@@ -159,10 +176,31 @@
 
 									<!-- Can't-afford lock badge -->
 									{#if !affordable}
-										<div class="absolute top-3 right-3 flex items-center gap-1.5 rounded-xl border-2 border-accent-red/60 bg-text/90 px-3 py-1.5 font-jua text-sm text-accent-red">
-											<svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true">
-												<rect x="2" y="5.5" width="9" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
-												<path d="M4.5 5.5V4a2 2 0 1 1 4 0v1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+										<div
+											class="absolute top-3 right-3 flex items-center gap-1.5 rounded-xl border-2 border-accent-red/60 bg-text/90 px-3 py-1.5 font-jua text-sm text-accent-red"
+										>
+											<svg
+												width="13"
+												height="13"
+												viewBox="0 0 13 13"
+												fill="none"
+												aria-hidden="true"
+											>
+												<rect
+													x="2"
+													y="5.5"
+													width="9"
+													height="7"
+													rx="1.5"
+													stroke="currentColor"
+													stroke-width="1.5"
+												/>
+												<path
+													d="M4.5 5.5V4a2 2 0 1 1 4 0v1.5"
+													stroke="currentColor"
+													stroke-width="1.5"
+													stroke-linecap="round"
+												/>
 											</svg>
 											Need more notes
 										</div>
@@ -187,22 +225,42 @@
 										<div
 											class="shrink-0 rounded-xl px-3 py-1 text-lg leading-none
 												{affordable
-													? 'border-4 border-primary bg-primary text-text'
-													: 'ring-4 ring-accent-red/60 bg-accent-red/10 text-accent-red'}"
+												? 'border-4 border-primary bg-primary text-text'
+												: 'ring-4 ring-accent-red/60 bg-accent-red/10 text-accent-red'}"
 										>
-											{item.cost}{#if affordable}<Note />{:else}<span style="filter: invert(1)"><Note /></span>{/if}
+											{item.cost}{#if affordable}
+												<Note />
+											{:else}
+												<span style="filter: invert(1)"><Note /></span>
+											{/if}
 										</div>
 									</div>
 
-									<p class="grow text-base text-[#E2BEFF]/60 leading-snug">{item.description}</p>
+									<p class="grow text-base leading-snug text-[#E2BEFF]/60">{item.description}</p>
 
 									<!-- "A" button CTA -->
 									<div
 										class="mt-1 flex items-center gap-2 self-end rounded-xl border-2 border-[#8B81FF]/50 bg-[#0d1a2d] px-4 py-2 text-base text-[#E2BEFF]/70 transition-colors group-hover:border-secondary group-hover:text-secondary"
 									>
 										<svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-											<circle cx="10" cy="10" r="9" fill="#E2BEFF" class="transition-all group-hover:fill-secondary"/>
-											<text x="10" y="10" text-anchor="middle" dominant-baseline="central" font-family="Jua" font-size="11" fill="#1B2A42">A</text>
+											<circle
+												cx="10"
+												cy="10"
+												r="9"
+												fill="#E2BEFF"
+												class="transition-all group-hover:fill-secondary"
+											/>
+											<text
+												x="10"
+												y="10"
+												text-anchor="middle"
+												dominant-baseline="central"
+												font-family="Jua"
+												font-size="11"
+												fill="#1B2A42"
+											>
+												A
+											</text>
 										</svg>
 										View
 									</div>
@@ -216,7 +274,7 @@
 	{:else}
 		<!-- Empty state -->
 		<div
-			class="w-full max-w-3xl rounded-[2rem] border-4 border-[#8B81FF] bg-text px-8 py-14 text-center font-jua shadow-xl/30 block-reveal"
+			class="block-reveal w-full max-w-3xl rounded-[2rem] border-4 border-[#8B81FF] bg-text px-8 py-14 text-center font-jua shadow-xl/30"
 			class:revealed={mounted}
 			style="--block-i:0; --block-stagger:100ms"
 		>

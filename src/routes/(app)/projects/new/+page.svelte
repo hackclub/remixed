@@ -1,6 +1,6 @@
 <script lang="ts">
-	import BoldText from '$lib/BoldText.svelte';
-	import { PROJECT_CATEGORY_OPTIONS } from '$lib';
+	import BoldText from '#lib/BoldText.svelte';
+	import { PROJECT_CATEGORY_OPTIONS } from '#lib';
 	import type { PageProps } from './$types';
 	import { onMount } from 'svelte';
 
@@ -234,8 +234,9 @@
 										target="_blank"
 										rel="noopener noreferrer"
 										class="mt-2 text-[#E2BEFF]/80 underline transition-colors hover:text-[#E2BEFF]"
-										>(View Guide)</a
 									>
+										(View Guide)
+									</a>
 								{/if}
 							</div>
 						</div>
@@ -277,9 +278,7 @@
 							/>
 							<!-- Checkbox indicator -->
 							<div
-								class="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-md border-2
-									border-[#8B81FF]/50 bg-[#0d0f1a] transition-all
-									peer-checked:border-primary peer-checked:bg-primary"
+								class="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-md border-2 border-[#8B81FF]/50 bg-[#0d0f1a] transition-all peer-checked:border-primary peer-checked:bg-primary"
 							>
 								<svg
 									class="h-3 w-3 text-text opacity-0 transition-opacity group-has-[:checked]:opacity-100"
@@ -297,9 +296,9 @@
 								</svg>
 							</div>
 							<span class="flex-1 text-lg text-[#E2BEFF]">{proj.name}</span>
-							<span class="font-mono text-sm text-[#E2BEFF]/40"
-								>{formatTime(proj.totalSeconds)}</span
-							>
+							<span class="font-mono text-sm text-[#E2BEFF]/40">
+								{formatTime(proj.totalSeconds)}
+							</span>
 						</label>
 					{/each}
 				{:else}
@@ -327,8 +326,10 @@
 						dominant-baseline="central"
 						font-family="Jua"
 						font-size="16"
-						fill="#1B2A42">A</text
+						fill="#1B2A42"
 					>
+						A
+					</text>
 				</svg>
 				Create Project
 			</button>

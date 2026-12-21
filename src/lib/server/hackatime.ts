@@ -1,21 +1,11 @@
-import { env } from '$env/dynamic/private';
-import { env as publicEnv } from '$env/dynamic/public';
+import { HACKATIME_STATS_API_KEY, HACKATIME_OAUTH_SECRET } from '$app/env/private';
+import { PUBLIC_HACKATIME_OAUTH_UID } from '$app/env/public';
 
 const BASE_URL = 'https://hackatime.hackclub.com';
 
-export type HackatimeProfile = {
-	id?: string;
-	slack_id?: string;
-};
-
-export type HackatimeProject = {
-	name: string;
-	total_seconds: number;
-};
-
-export type HackatimeProjectsResponse = {
-	projects: HackatimeProject[];
-};
+export type HackatimeProfile = { id?: string; slack_id?: string };
+export type HackatimeProject = { name: string; total_seconds: number };
+export type HackatimeProjectsResponse = { projects: HackatimeProject[] };
 
 export class HackatimeClient {
 	private accessToken: string;
@@ -63,7 +53,7 @@ export class HackatimeClient {
 	}
 
 	static async lookupSlackId(slackId: string): Promise<string | null> {
-		const apiKey = env.HACKATIME_STATS_API_KEY;
+		const apiKey = HACKATIME_STATS_API_KEY;
 		if (!apiKey) return null;
 
 		try {
@@ -80,7 +70,7 @@ export class HackatimeClient {
 	}
 
 	static async exchangeCode(code: string, redirectUri: string): Promise<string> {
-		if (!publicEnv.PUBLIC_HACKATIME_OAUTH_UID || !env.HACKATIME_OAUTH_SECRET) {
+		if (!PUBLIC_HACKATIME_OAUTH_UID || !HACKATIME_OAUTH_SECRET) {
 			throw new Error('Hackatime credentials are not configured');
 		}
 
@@ -90,8 +80,8 @@ export class HackatimeClient {
 				'Content-Type': 'application/x-www-form-urlencoded',
 			},
 			body: new URLSearchParams({
-				client_id: publicEnv.PUBLIC_HACKATIME_OAUTH_UID,
-				client_secret: env.HACKATIME_OAUTH_SECRET,
+				client_id: PUBLIC_HACKATIME_OAUTH_UID,
+				client_secret: HACKATIME_OAUTH_SECRET,
 				code,
 				redirect_uri: redirectUri,
 				grant_type: 'authorization_code',

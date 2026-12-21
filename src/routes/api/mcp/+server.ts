@@ -1,7 +1,6 @@
-import { json, text } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { authenticateMcpToken } from '$lib/server/mcp/tokens';
-import { handleMcpPayload } from '$lib/server/mcp/server';
+import { authenticateMcpToken } from '#lib/server/mcp/tokens.ts';
+import { handleMcpPayload } from '#lib/server/mcp/server.ts';
 
 const PROTOCOL_VERSION = '2025-06-18';
 
@@ -13,7 +12,7 @@ function bearer(request: Request): string | null {
 }
 
 function unauthorized() {
-	return json(
+	return Response.json(
 		{
 			jsonrpc: '2.0',
 			id: null,
@@ -34,7 +33,7 @@ export const POST: RequestHandler = async ({ request }) => {
 	try {
 		payload = await request.json();
 	} catch {
-		return json(
+		return Response.json(
 			{ jsonrpc: '2.0', id: null, error: { code: -32700, message: 'Parse error.' } },
 			{ status: 400 },
 		);
@@ -45,12 +44,12 @@ export const POST: RequestHandler = async ({ request }) => {
 	// Every message was a notification/response → 202 with no body, per spec.
 	if (response === null) return new Response(null, { status: 202 });
 
-	return json(response, { headers: { 'MCP-Protocol-Version': PROTOCOL_VERSION } });
+	return Response.json(response, { headers: { 'MCP-Protocol-Version': PROTOCOL_VERSION } });
 };
 
 // The streamable-HTTP client may open a GET stream or send DELETE to end a
 // session. This server is stateless, so we decline both (the SDK handles 405).
 export const GET: RequestHandler = async () =>
-	text('Method Not Allowed', { status: 405, headers: { Allow: 'POST' } });
+	new Response('Method Not Allowed', { status: 405, headers: { Allow: 'POST' } });
 
 export const DELETE: RequestHandler = async () => new Response(null, { status: 405 });

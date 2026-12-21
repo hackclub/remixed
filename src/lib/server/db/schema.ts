@@ -9,7 +9,7 @@ import {
 	real,
 	boolean,
 } from 'drizzle-orm/pg-core';
-import { PROJECT_CATEGORIES } from '$lib';
+import { PROJECT_CATEGORIES } from '#lib';
 
 export const roleEnum = pgEnum('role', ['USER', 'STAFF', 'REVIEWER', 'ORGANIZER', 'HQ']);
 export const categoryEnum = pgEnum('category', PROJECT_CATEGORIES);

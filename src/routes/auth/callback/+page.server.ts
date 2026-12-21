@@ -1,8 +1,8 @@
 import { redirect } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
-import { db } from '$lib/server/db';
-import { users } from '$lib/server/db/schema';
-import { encrypt } from '$lib/server/crypto';
+import { db } from '#lib/server/db/index.ts';
+import { users } from '#lib/server/db/schema.ts';
+import { encrypt } from '#lib/server/crypto.ts';
 import { eq } from 'drizzle-orm';
 import {
 	consumeOauthState,
@@ -10,9 +10,9 @@ import {
 	fetchHackatimeProfile,
 	fetchSlackIdentity,
 	hackatimeCallbackUrl,
-} from '$lib/server/auth';
+} from '#lib/server/auth.ts';
 import { isRedirect } from '@sveltejs/kit';
-import { env } from '$env/dynamic/private';
+import { ASCPIXI_BYPASS } from '$app/env/private';
 
 export const load: PageServerLoad = async ({ url, cookies, locals }) => {
 	if (!locals.user) {
@@ -37,7 +37,7 @@ export const load: PageServerLoad = async ({ url, cookies, locals }) => {
 		const hackatimeInfo = await fetchHackatimeProfile(accessToken);
 
 		if (
-			!(env.ASCPIXI_BYPASS == 'true') &&
+			!(ASCPIXI_BYPASS == 'true') &&
 			(!hackatimeInfo.slack_id || hackatimeInfo.slack_id !== locals.user.slackId)
 		) {
 			throw redirect(303, '/auth/hackatime?error=hackatime_mismatch');

@@ -1,5 +1,5 @@
-import { db } from '$lib/server/db';
-import { auditLogs } from '$lib/server/db/schema';
+import { db } from '#lib/server/db/index.ts';
+import { auditLogs } from '#lib/server/db/schema.ts';
 
 type AuditInserter = Pick<typeof db, 'insert'>;
 

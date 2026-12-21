@@ -1,5 +1,11 @@
-import { env } from '$env/dynamic/private';
-import { env as publicEnv } from '$env/dynamic/public';
+import {
+	ASCPIXI_BYPASS,
+	HCA_BASE_URL,
+	HCA_CLIENT_SECRET,
+	SLACK_BOT_USER_OAUTH_TOKEN,
+} from '$app/env/private';
+
+import { PUBLIC_HCA_CLIENT_ID, PUBLIC_HACKATIME_OAUTH_UID } from '$app/env/public';
 import type { Cookies } from '@sveltejs/kit';
 import { randomBytes } from 'crypto';
 import { signSession } from './crypto';
@@ -14,7 +20,7 @@ const HCA_SCOPES = [
 	'name',
 	'slack_id',
 	'verification_status',
-	...(env.ASCPIXI_BYPASS == 'true' ? [] : ['birthdate', 'address']),
+	...(ASCPIXI_BYPASS == 'true' ? [] : ['birthdate', 'address']),
 ];
 
 type AuthProvider = 'hca' | 'hackatime';
@@ -45,9 +51,7 @@ type HcaProfile = {
 
 type RawHcaProfile = HcaProfile & {
 	primary_email?: string;
-	identity?: HcaProfile & {
-		primary_email?: string;
-	};
+	identity?: HcaProfile & { primary_email?: string };
 };
 
 type SlackProfileResponse = {
@@ -76,7 +80,7 @@ function oauthStateCookie(provider: AuthProvider) {
 }
 
 function getHcaBaseUrl() {
-	return env.HCA_BASE_URL?.replace(/\/+$/, '') || DEFAULT_HCA_BASE_URL;
+	return HCA_BASE_URL?.replace(/\/+$/, '') || DEFAULT_HCA_BASE_URL;
 }
 
 function hcaUrl(pathname: string) {
@@ -124,13 +128,13 @@ export function hackatimeCallbackUrl(url: URL) {
 }
 
 export function hcaAuthorizeUrl(url: URL, state: string) {
-	if (!publicEnv.PUBLIC_HCA_CLIENT_ID) {
+	if (!PUBLIC_HCA_CLIENT_ID) {
 		throw new Error('PUBLIC_HCA_CLIENT_ID is required');
 	}
 
 	const authorizeUrl = new URL(hcaUrl('/oauth/authorize'));
 	authorizeUrl.search = new URLSearchParams({
-		client_id: publicEnv.PUBLIC_HCA_CLIENT_ID,
+		client_id: PUBLIC_HCA_CLIENT_ID,
 		redirect_uri: hcaCallbackUrl(url),
 		response_type: 'code',
 		scope: HCA_SCOPES.join(' '),
@@ -141,14 +145,14 @@ export function hcaAuthorizeUrl(url: URL, state: string) {
 }
 
 export function hackatimeAuthorizeUrl(url: URL, state: string) {
-	if (!publicEnv.PUBLIC_HACKATIME_OAUTH_UID) {
+	if (!PUBLIC_HACKATIME_OAUTH_UID) {
 		throw new Error('PUBLIC_HACKATIME_OAUTH_UID is required');
 	}
 
 	return (
 		`${HACKATIME_BASE_URL}/oauth/authorize?` +
 		new URLSearchParams({
-			client_id: publicEnv.PUBLIC_HACKATIME_OAUTH_UID,
+			client_id: PUBLIC_HACKATIME_OAUTH_UID,
 			redirect_uri: hackatimeCallbackUrl(url),
 			response_type: 'code',
 			state,
@@ -157,7 +161,7 @@ export function hackatimeAuthorizeUrl(url: URL, state: string) {
 }
 
 export async function exchangeHcaCode(code: string, redirectUri: string) {
-	if (!publicEnv.PUBLIC_HCA_CLIENT_ID || !env.HCA_CLIENT_SECRET) {
+	if (!PUBLIC_HCA_CLIENT_ID || !HCA_CLIENT_SECRET) {
 		throw new Error('HCA credentials are not configured');
 	}
 
@@ -167,8 +171,8 @@ export async function exchangeHcaCode(code: string, redirectUri: string) {
 			'Content-Type': 'application/x-www-form-urlencoded',
 		},
 		body: new URLSearchParams({
-			client_id: publicEnv.PUBLIC_HCA_CLIENT_ID,
-			client_secret: env.HCA_CLIENT_SECRET,
+			client_id: PUBLIC_HCA_CLIENT_ID,
+			client_secret: HCA_CLIENT_SECRET,
 			code,
 			redirect_uri: redirectUri,
 			grant_type: 'authorization_code',
@@ -226,23 +230,15 @@ export async function fetchSlackIdentity(
 	fallbackUsername: string,
 	fallbackAvatarUrl: string | null,
 ) {
-	if (!env.SLACK_BOT_USER_OAUTH_TOKEN) {
-		return {
-			username: fallbackUsername,
-			avatarUrl: fallbackAvatarUrl,
-		};
+	if (!SLACK_BOT_USER_OAUTH_TOKEN) {
+		return { username: fallbackUsername, avatarUrl: fallbackAvatarUrl };
 	}
 
 	try {
 		const response = await fetch('https://slack.com/api/users.profile.get', {
 			method: 'POST',
-			headers: {
-				'Content-Type': 'application/x-www-form-urlencoded',
-			},
-			body: new URLSearchParams({
-				token: env.SLACK_BOT_USER_OAUTH_TOKEN,
-				user: slackId,
-			}).toString(),
+			headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+			body: new URLSearchParams({ token: SLACK_BOT_USER_OAUTH_TOKEN, user: slackId }).toString(),
 		});
 
 		if (!response.ok) {

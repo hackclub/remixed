@@ -51,24 +51,26 @@
 	}
 </script>
 
-<svelte:head><title>Shop Catalog — Admin</title></svelte:head>
+<svelte:head>
+	<title>Shop Catalog — Admin</title>
+</svelte:head>
 
 <!-- Manage item popover -->
 <div
 	bind:this={manageItemPopover}
-	class="bg-base-200 shadow-2xl rounded-xl border border-base-300 w-[min(90vw,36rem)]"
+	class="bg-base-200 border-base-300 w-[min(90vw,36rem)] rounded-xl border shadow-2xl"
 	popover
 	id="manage-item"
 >
 	{#if activeItem}
-		<div class="px-5 py-4 border-b border-base-300">
-			<h3 class="font-semibold text-sm">{actionText} Item</h3>
+		<div class="border-base-300 border-b px-5 py-4">
+			<h3 class="text-sm font-semibold">{actionText} Item</h3>
 		</div>
 		<div class="p-5">
 			<form action="?/updateItem" method="POST" class="space-y-3">
 				<input type="hidden" name="itemId" bind:value={activeItem.id} />
 				<fieldset class="fieldset p-0">
-					<legend class="fieldset-legend font-normal text-xs">Name</legend>
+					<legend class="fieldset-legend text-xs font-normal">Name</legend>
 					<input
 						type="text"
 						name="name"
@@ -78,7 +80,7 @@
 					/>
 				</fieldset>
 				<fieldset class="fieldset p-0">
-					<legend class="fieldset-legend font-normal text-xs">Cost (notes)</legend>
+					<legend class="fieldset-legend text-xs font-normal">Cost (notes)</legend>
 					<input
 						type="number"
 						min="0"
@@ -88,7 +90,7 @@
 					/>
 				</fieldset>
 				<fieldset class="fieldset p-0">
-					<legend class="fieldset-legend font-normal text-xs">Description</legend>
+					<legend class="fieldset-legend text-xs font-normal">Description</legend>
 					<textarea
 						name="description"
 						bind:value={activeItem.description}
@@ -96,7 +98,7 @@
 					></textarea>
 				</fieldset>
 				<fieldset class="fieldset p-0">
-					<legend class="fieldset-legend font-normal text-xs">Categories (comma-separated)</legend>
+					<legend class="fieldset-legend text-xs font-normal">Categories (comma-separated)</legend>
 					<input
 						type="text"
 						name="categories"
@@ -106,7 +108,7 @@
 					/>
 				</fieldset>
 				<fieldset class="fieldset p-0">
-					<legend class="fieldset-legend font-normal text-xs">Image URL</legend>
+					<legend class="fieldset-legend text-xs font-normal">Image URL</legend>
 					<input
 						type="url"
 						name="imageUrl"
@@ -118,8 +120,10 @@
 					<button
 						type="button"
 						class="btn btn-sm btn-outline flex-1"
-						onclick={() => manageItemPopover?.hidePopover()}>Cancel</button
+						onclick={() => manageItemPopover?.hidePopover()}
 					>
+						Cancel
+					</button>
 					<input type="submit" value={actionText} class="btn btn-sm btn-primary flex-1" />
 				</div>
 			</form>
@@ -130,16 +134,16 @@
 <!-- Delete item popover -->
 <div
 	bind:this={deleteItemPopover}
-	class="bg-base-200 shadow-2xl rounded-xl border border-base-300 w-[min(90vw,36rem)]"
+	class="bg-base-200 border-base-300 w-[min(90vw,36rem)] rounded-xl border shadow-2xl"
 	popover
 	id="delete-item"
 >
 	{#if activeItem}
-		<div class="px-5 py-4 border-b border-base-300">
-			<h3 class="font-semibold text-sm">Delete {activeItem.name}?</h3>
+		<div class="border-base-300 border-b px-5 py-4">
+			<h3 class="text-sm font-semibold">Delete {activeItem.name}?</h3>
 		</div>
 		<div class="p-5">
-			<p class="text-sm text-base-content/60 mb-4">
+			<p class="text-base-content/60 mb-4 text-sm">
 				This archives the item and removes it from the live shop catalog. Items with existing orders
 				still cannot be deleted.
 			</p>
@@ -149,8 +153,10 @@
 					<button
 						type="button"
 						class="btn btn-sm btn-outline flex-1"
-						onclick={() => deleteItemPopover?.hidePopover()}>Cancel</button
+						onclick={() => deleteItemPopover?.hidePopover()}
 					>
+						Cancel
+					</button>
 					<input type="submit" value="Delete" class="btn btn-sm btn-error flex-1" />
 				</div>
 			</form>
@@ -170,8 +176,8 @@
 		<div class="alert alert-error text-sm">{form.error}</div>
 	{/if}
 
-	<div class="overflow-x-auto rounded-box border border-base-300 bg-base-100">
-		<table class="table table-sm table-zebra">
+	<div class="rounded-box border-base-300 bg-base-100 overflow-x-auto border">
+		<table class="table-sm table-zebra table">
 			<thead>
 				<tr>
 					<th>ID</th>
@@ -190,7 +196,7 @@
 						<td>{item.name}</td>
 						<td>{item.cost}</td>
 						<td class="max-w-xs">
-							<div class="truncate text-xs text-base-content/70">{item.description}</div>
+							<div class="text-base-content/70 truncate text-xs">{item.description}</div>
 						</td>
 						<td>
 							<div class="flex flex-wrap gap-1">
@@ -201,7 +207,7 @@
 						</td>
 						<td>
 							{#if item.imageUrl}
-								<img src={item.imageUrl} alt="shop item" class="w-20 h-14 object-cover rounded" />
+								<img src={item.imageUrl} alt="shop item" class="h-14 w-20 rounded object-cover" />
 							{:else}
 								<span class="text-base-content/30">—</span>
 							{/if}
@@ -211,19 +217,25 @@
 								<button
 									onclick={() => editItem(item)}
 									popovertarget="manage-item"
-									class="btn btn-xs btn-outline">Manage</button
+									class="btn btn-xs btn-outline"
 								>
+									Manage
+								</button>
 								<button
 									type="button"
 									onclick={() => deleteItem(item)}
-									class="btn btn-xs btn-error btn-outline">Delete</button
+									class="btn btn-xs btn-error btn-outline"
 								>
+									Delete
+								</button>
 							</div>
 						</td>
 					</tr>
 				{/each}
 				{#if data.items.length === 0}
-					<tr><td colspan="7" class="text-center text-base-content/40 py-6">No items</td></tr>
+					<tr>
+						<td colspan="7" class="text-base-content/40 py-6 text-center">No items</td>
+					</tr>
 				{/if}
 			</tbody>
 		</table>
@@ -231,12 +243,14 @@
 
 	<!-- Deleted Items -->
 	<section>
-		<h2 class="text-sm font-semibold text-base-content/70 uppercase tracking-wide mb-1">
+		<h2 class="text-base-content/70 mb-1 text-sm font-semibold tracking-wide uppercase">
 			Deleted Items
 		</h2>
-		<p class="text-xs text-base-content/50 mb-3">Archived rows kept after removal from the catalog.</p>
-		<div class="overflow-x-auto rounded-box border border-base-300 bg-base-100 opacity-75">
-			<table class="table table-sm table-zebra">
+		<p class="text-base-content/50 mb-3 text-xs">
+			Archived rows kept after removal from the catalog.
+		</p>
+		<div class="rounded-box border-base-300 bg-base-100 overflow-x-auto border opacity-75">
+			<table class="table-sm table-zebra table">
 				<thead>
 					<tr>
 						<th>ID</th>
@@ -255,14 +269,16 @@
 							<td>{deletedItem.item.name}</td>
 							<td>{deletedItem.item.cost}</td>
 							<td class="max-w-xs">
-								<div class="truncate text-xs text-base-content/70">{deletedItem.item.description}</div>
+								<div class="text-base-content/70 truncate text-xs">
+									{deletedItem.item.description}
+								</div>
 							</td>
 							<td>
 								{#if deletedItem.item.imageUrl}
 									<img
 										src={deletedItem.item.imageUrl}
 										alt="deleted shop item"
-										class="w-20 h-14 object-cover rounded opacity-60"
+										class="h-14 w-20 rounded object-cover opacity-60"
 									/>
 								{:else}
 									<span class="text-base-content/30">—</span>
@@ -273,7 +289,9 @@
 						</tr>
 					{/each}
 					{#if data.deletedItems.length === 0}
-						<tr><td colspan="7" class="text-center text-base-content/40 py-6">No deleted items</td></tr>
+						<tr>
+							<td colspan="7" class="text-base-content/40 py-6 text-center">No deleted items</td>
+						</tr>
 					{/if}
 				</tbody>
 			</table>

@@ -1,10 +1,10 @@
-import { json, error } from '@sveltejs/kit';
+import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { db } from '$lib/server/db';
-import { projects } from '$lib/server/db/schema';
+import { db } from '#lib/server/db/index.ts';
+import { projects } from '#lib/server/db/schema.ts';
 import { eq } from 'drizzle-orm';
-import { uploadToS3, getPublicUrl } from '$lib/server/s3';
-import { env } from '$env/dynamic/private';
+import { uploadToS3, getPublicUrl } from '#lib/server/s3.ts';
+import { S3_ENDPOINT, S3_BUCKET, S3_PUBLIC_URL } from '$app/env/private';
 
 const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5 MB
 const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/gif', 'image/webp', 'image/avif'];
@@ -19,7 +19,7 @@ const EXT_MAP: Record<string, string> = {
 export const POST: RequestHandler = async ({ request, locals }) => {
 	if (!locals.user) error(401, 'Unauthorized');
 
-	if (!env.S3_ENDPOINT || !env.S3_BUCKET || !env.S3_PUBLIC_URL) {
+	if (!S3_ENDPOINT || !S3_BUCKET || !S3_PUBLIC_URL) {
 		error(503, 'File storage is not configured');
 	}
 
@@ -51,5 +51,5 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 	await uploadToS3(key, bytes, file.type);
 
 	const url = getPublicUrl(key);
-	return json({ url });
+	return Response.json({ url });
 };

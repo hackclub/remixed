@@ -1,4 +1,4 @@
-import { env } from '$env/dynamic/private';
+import { DISABLE_SLACK_MESSAGES, SLACK_BOT_USER_OAUTH_TOKEN } from '$app/env/private';
 
 type SlackMessageResponse = {
 	ok: boolean;
@@ -7,7 +7,7 @@ type SlackMessageResponse = {
 };
 
 function isMessagingDisabled(): boolean {
-	return env.DISABLE_SLACK_MESSAGES === 'true' || !env.SLACK_BOT_USER_OAUTH_TOKEN;
+	return DISABLE_SLACK_MESSAGES === 'true' || !SLACK_BOT_USER_OAUTH_TOKEN;
 }
 
 export async function sendMessage(
@@ -26,7 +26,7 @@ export async function sendMessage(
 		body: JSON.stringify({ channel: slackId, text: message }),
 		headers: {
 			'Content-type': 'application/json; charset=utf-8',
-			Authorization: `Bearer ${env.SLACK_BOT_USER_OAUTH_TOKEN}`,
+			Authorization: `Bearer ${SLACK_BOT_USER_OAUTH_TOKEN}`,
 		},
 	});
 	return resp.json();
@@ -46,7 +46,7 @@ export async function editMessage(
 		body: JSON.stringify({ channel, ts, text: message }),
 		headers: {
 			'Content-type': 'application/json; charset=utf-8',
-			Authorization: `Bearer ${env.SLACK_BOT_USER_OAUTH_TOKEN}`,
+			Authorization: `Bearer ${SLACK_BOT_USER_OAUTH_TOKEN}`,
 		},
 	});
 	return resp.json();
@@ -62,7 +62,7 @@ export async function deleteMessage(channel: string, ts: string): Promise<SlackM
 		body: JSON.stringify({ channel, ts }),
 		headers: {
 			'Content-type': 'application/json; charset=utf-8',
-			Authorization: `Bearer ${env.SLACK_BOT_USER_OAUTH_TOKEN}`,
+			Authorization: `Bearer ${SLACK_BOT_USER_OAUTH_TOKEN}`,
 		},
 	});
 	return resp.json();
@@ -75,7 +75,7 @@ export async function openDmChannel(slackId: string): Promise<string | null> {
 		body: JSON.stringify({ users: slackId }),
 		headers: {
 			'Content-type': 'application/json; charset=utf-8',
-			Authorization: `Bearer ${env.SLACK_BOT_USER_OAUTH_TOKEN}`,
+			Authorization: `Bearer ${SLACK_BOT_USER_OAUTH_TOKEN}`,
 		},
 	});
 	const data = await resp.json();
@@ -92,9 +92,10 @@ export async function findAndDeleteMessages(
 	const resp = await fetch(
 		`https://slack.com/api/conversations.history?channel=${channelId}&limit=50`,
 		{
-			headers: { Authorization: `Bearer ${env.SLACK_BOT_USER_OAUTH_TOKEN}` },
+			headers: { Authorization: `Bearer ${SLACK_BOT_USER_OAUTH_TOKEN}` },
 		},
 	);
+
 	const data = await resp.json();
 	if (!data.ok || !data.messages) return 0;
 

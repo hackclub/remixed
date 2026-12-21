@@ -36,7 +36,7 @@
 	<h1 class="mb-4 text-center font-gothic text-2xl text-text">Are you sure?</h1>
 	<a
 		href="/auth/logout"
-		data-sveltekit-preload-data="off"
+		data-sveltekit-preload-data="false"
 		class="{styleButton} block w-full bg-primary"
 	>
 		Log Out

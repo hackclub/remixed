@@ -1,16 +1,23 @@
 import { S3Client, PutObjectCommand } from '@aws-sdk/client-s3';
-import { env } from '$env/dynamic/private';
+
+import {
+	S3_ENDPOINT,
+	S3_ACCESS_KEY_ID,
+	S3_SECRET_ACCESS_KEY,
+	S3_BUCKET,
+	S3_PUBLIC_URL,
+} from '$app/env/private';
 
 function getClient(): S3Client {
-	if (!env.S3_ENDPOINT || !env.S3_ACCESS_KEY_ID || !env.S3_SECRET_ACCESS_KEY) {
+	if (!S3_ENDPOINT || !S3_ACCESS_KEY_ID || !S3_SECRET_ACCESS_KEY) {
 		throw new Error('S3 environment variables are not configured');
 	}
 	return new S3Client({
 		region: 'auto',
-		endpoint: env.S3_ENDPOINT,
+		endpoint: S3_ENDPOINT,
 		credentials: {
-			accessKeyId: env.S3_ACCESS_KEY_ID,
-			secretAccessKey: env.S3_SECRET_ACCESS_KEY,
+			accessKeyId: S3_ACCESS_KEY_ID,
+			secretAccessKey: S3_SECRET_ACCESS_KEY,
 		},
 	});
 }
@@ -21,9 +28,10 @@ export async function uploadToS3(
 	contentType: string,
 ): Promise<void> {
 	const client = getClient();
+
 	await client.send(
 		new PutObjectCommand({
-			Bucket: env.S3_BUCKET,
+			Bucket: S3_BUCKET,
 			Key: key,
 			Body: body,
 			ContentType: contentType,
@@ -32,5 +40,5 @@ export async function uploadToS3(
 }
 
 export function getPublicUrl(key: string): string {
-	return `${env.S3_PUBLIC_URL}/${key}`;
+	return `${S3_PUBLIC_URL}/${key}`;
 }

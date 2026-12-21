@@ -1,5 +1,5 @@
-import { decrypt } from '$lib/server/crypto';
-import { getProjects } from '$lib/server/hackatimeProjects';
+import { decrypt } from '#lib/server/crypto.ts';
+import { getProjects } from '#lib/server/hackatimeProjects.ts';
 import type { RequestHandler } from './$types';
 
 export const GET: RequestHandler = async ({ locals }) => {

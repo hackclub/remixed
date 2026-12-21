@@ -1,7 +1,7 @@
 import { error, fail } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
-import { recordAuditLog } from '$lib/server/audit';
-import { db } from '$lib/server/db';
+import { recordAuditLog } from '#lib/server/audit.ts';
+import { db } from '#lib/server/db/index.ts';
 import {
 	projects,
 	shipReviews,
@@ -9,13 +9,17 @@ import {
 	ships,
 	users,
 	notesLedger,
-} from '$lib/server/db/schema';
+} from '#lib/server/db/schema.ts';
 import { eq, and, desc, sql, inArray } from 'drizzle-orm';
-import { sendReviewDM, editReviewDM } from '$lib/server/slack/review_message';
-import { sendMessage, deleteMessage, findAndDeleteMessages } from '$lib/server/slack/send_message';
-import { createAirtableShipRecord, extractGithubUsername } from '$lib/server/airtable';
-import { decrypt } from '$lib/server/crypto';
-import { NOTES_PER_HOUR, MIN_NOTES_PER_HOUR, MAX_NOTES_PER_HOUR, formatHours } from '$lib';
+import { sendReviewDM, editReviewDM } from '#lib/server/slack/review_message.ts';
+import {
+	sendMessage,
+	deleteMessage,
+	findAndDeleteMessages,
+} from '#lib/server/slack/send_message.ts';
+import { createAirtableShipRecord, extractGithubUsername } from '#lib/server/airtable.ts';
+import { decrypt } from '#lib/server/crypto.ts';
+import { NOTES_PER_HOUR, MIN_NOTES_PER_HOUR, MAX_NOTES_PER_HOUR, formatHours } from '#lib';
 
 const decryptOrNull = (val: string | null) => (val ? decrypt(val) : null);
 

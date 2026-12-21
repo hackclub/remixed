@@ -1,11 +1,11 @@
-import { db } from '$lib/server/db';
-import { projects } from '$lib/server/db/schema';
+import { db } from '#lib/server/db/index.ts';
+import { projects } from '#lib/server/db/schema.ts';
 import { redirect, fail } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
-import { decrypt } from '$lib/server/crypto';
-import { isProjectCategory, type ProjectCategory } from '$lib';
+import { decrypt } from '#lib/server/crypto.ts';
+import { isProjectCategory, type ProjectCategory } from '#lib';
 import { eq } from 'drizzle-orm';
-import { getProjects } from '$lib/server/hackatimeProjects';
+import { getProjects } from '#lib/server/hackatimeProjects.ts';
 
 export const load: PageServerLoad = async ({ locals }) => {
 	if (!locals.user) return new Response('Unauthorized', { status: 401 });

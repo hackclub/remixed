@@ -1,9 +1,9 @@
-import { db } from '$lib/server/db';
-import { notesLedger, orders, shopItems, users } from '$lib/server/db/schema';
+import { db } from '#lib/server/db/index.ts';
+import { notesLedger, orders, shopItems, users } from '#lib/server/db/schema.ts';
 import { eq, sql } from 'drizzle-orm';
 import type { Actions, PageServerLoad } from './$types';
 import { error, fail, redirect } from '@sveltejs/kit';
-import { decrypt, encrypt } from '$lib/server/crypto';
+import { decrypt, encrypt } from '#lib/server/crypto.ts';
 
 export const load: PageServerLoad = async ({ locals, params }) => {
 	const itemId = Number(params.id);

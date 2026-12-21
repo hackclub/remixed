@@ -1,7 +1,7 @@
-import type { RoleEnumPub } from '$lib';
-import { recordAuditLog } from '$lib/server/audit';
-import { db } from '$lib/server/db';
-import { users } from '$lib/server/db/schema';
+import type { RoleEnumPub } from '#lib';
+import { recordAuditLog } from '#lib/server/audit.ts';
+import { db } from '#lib/server/db/index.ts';
+import { users } from '#lib/server/db/schema.ts';
 import { eq } from 'drizzle-orm';
 import type { Actions, PageServerLoad } from './$types';
 import { fail } from '@sveltejs/kit';

@@ -1,5 +1,8 @@
 FROM oven/bun:1-alpine AS build
 
+# typescript 7's api crashes under bun, so vite has to run on node
+RUN apk add --no-cache nodejs
+
 WORKDIR /app
 
 COPY package.json bun.lock ./

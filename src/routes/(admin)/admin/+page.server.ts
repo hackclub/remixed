@@ -1,4 +1,4 @@
-import { db } from '$lib/server/db';
+import { db } from '#lib/server/db/index.ts';
 import {
 	deletedProjects,
 	deletedShips,
@@ -6,7 +6,7 @@ import {
 	projects,
 	ships,
 	users,
-} from '$lib/server/db/schema';
+} from '#lib/server/db/schema.ts';
 import { count, eq } from 'drizzle-orm';
 import type { PageServerLoad } from './$types';
 

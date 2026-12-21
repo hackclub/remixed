@@ -1,7 +1,8 @@
 import { fail } from '@sveltejs/kit';
+import { S3_PUBLIC_URL } from '$app/env/private';
 import type { Actions, PageServerLoad } from './$types';
-import { recordAuditLog } from '$lib/server/audit';
-import { db } from '$lib/server/db';
+import { recordAuditLog } from '#lib/server/audit.ts';
+import { db } from '#lib/server/db/index.ts';
 import {
 	notesLedger,
 	orders,
@@ -11,15 +12,16 @@ import {
 	ships,
 	shopItems,
 	users,
-} from '$lib/server/db/schema';
+} from '#lib/server/db/schema.ts';
 import { and, eq, inArray, desc, sql, isNotNull, isNull } from 'drizzle-orm';
-import { sendMessage } from '$lib/server/slack/send_message';
-import { sendReviewDM } from '$lib/server/slack/review_message';
-import { sendUpdatedBalance } from '$lib/server/slack/send_updated_balance';
-import { createAirtableShipRecord, extractGithubUsername } from '$lib/server/airtable';
-import { decrypt } from '$lib/server/crypto';
-import { uploadToS3, getPublicUrl } from '$lib/server/s3';
-import { NOTES_PER_HOUR, MIN_NOTES_PER_HOUR, MAX_NOTES_PER_HOUR, formatHours } from '$lib';
+import { sendMessage } from '#lib/server/slack/send_message.ts';
+import { sendReviewDM } from '#lib/server/slack/review_message.ts';
+import { sendUpdatedBalance } from '#lib/server/slack/send_updated_balance.ts';
+import { createAirtableShipRecord, extractGithubUsername } from '#lib/server/airtable.ts';
+import { decrypt } from '#lib/server/crypto.ts';
+import { uploadToS3, getPublicUrl } from '#lib/server/s3.ts';
+
+import { NOTES_PER_HOUR, MIN_NOTES_PER_HOUR, MAX_NOTES_PER_HOUR, formatHours } from '#lib';
 
 const decryptOrNull = (val: string | null) => (val ? decrypt(val) : null);
 
@@ -31,7 +33,6 @@ export const load: PageServerLoad = async () => {
 		.innerJoin(users, eq(projects.userId, users.id))
 		.where(eq(ships.status, 'REVIEWER_APPROVED'))
 		.orderBy(ships.submittedAt);
-
 	const shipIds = pendingHqShips.map((s) => s.ship.id);
 	// A pending-HQ ship carries a reviewer *suggestion* (not yet a review) for HQ
 	// to authorize or discard.
@@ -66,6 +67,7 @@ export const load: PageServerLoad = async () => {
 		.orderBy(ships.submittedAt);
 
 	const approvedShipIds = allApprovedShips.map((s) => s.ship.id);
+
 	const hqApprovalShipIds = new Set(
 		approvedShipIds.length > 0
 			? (
@@ -515,8 +517,7 @@ export const actions: Actions = {
 			.from(projects)
 			.where(isNotNull(projects.coverArt));
 
-		const { env } = await import('$env/dynamic/private');
-		const publicUrlBase = env.S3_PUBLIC_URL ?? '';
+		const publicUrlBase = S3_PUBLIC_URL ?? '';
 
 		const toMigrate = allProjects.filter(
 			(p) => p.coverArt && !p.coverArt.startsWith(publicUrlBase),
@@ -563,7 +564,7 @@ export const actions: Actions = {
 	backfillHackatimeIds: async ({ locals }) => {
 		if (!locals.user) return fail(401, { error: 'Unauthorized' });
 
-		const { HackatimeClient } = await import('$lib/server/hackatime');
+		const { HackatimeClient } = await import('#lib/server/hackatime.ts');
 
 		const usersToBackfill = await db
 			.select({ id: users.id, accessToken: users.accessToken })

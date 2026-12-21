@@ -6,7 +6,7 @@
 		MIN_NOTES_PER_HOUR,
 		MAX_NOTES_PER_HOUR,
 		NOTE_VALUE_USD,
-	} from '$lib';
+	} from '#lib';
 
 	let { data }: { data: PageData } = $props();
 
@@ -117,7 +117,9 @@
 	const unshippedSeconds = Math.max(0, totalProjectSeconds - data.project.committedSeconds);
 </script>
 
-<svelte:head><title>{data.project.title} — Ship Review</title></svelte:head>
+<svelte:head>
+	<title>{data.project.title} — Ship Review</title>
+</svelte:head>
 
 <!-- Edit review popover -->
 <div
@@ -164,8 +166,10 @@
 			<button
 				type="button"
 				class="btn btn-sm btn-outline flex-1"
-				onclick={() => editPopover?.hidePopover()}>Cancel</button
+				onclick={() => editPopover?.hidePopover()}
 			>
+				Cancel
+			</button>
 			<button type="submit" class="btn btn-sm btn-primary flex-1">Save</button>
 		</div>
 	</form>
@@ -303,20 +307,34 @@
 										class="h-5 w-5 rounded-full object-cover"
 									/>
 									<span class="text-sm font-semibold">@{data.user.username}</span>
-									<span class="text-base-content/60 text-sm"
-										>shipped {formatHours(ship.seconds)}</span
-									>
-									<span class="badge {shipStatusBadge(ship.status)} badge-sm"
-										>{shipStatusLabel(ship.status)}</span
-									>
+									<span class="text-base-content/60 text-sm">
+										shipped {formatHours(ship.seconds)}
+									</span>
+									<span class="badge {shipStatusBadge(ship.status)} badge-sm">
+										{shipStatusLabel(ship.status)}
+									</span>
 									{#if ship.status === 'APPROVED'}
 										<form action="?/syncAirtable" method="POST" class="contents">
 											<input type="hidden" name="shipId" value={ship.id} />
 											<button type="submit" class="btn btn-xs btn-outline">Sync to Airtable</button>
 										</form>
-										<form action="?/reverseApproval" method="POST" class="contents" onsubmit={(e) => { if (!confirm('Reverse this approval? This will deduct notes and notify the user.')) e.preventDefault(); }}>
+										<form
+											action="?/reverseApproval"
+											method="POST"
+											class="contents"
+											onsubmit={(e) => {
+												if (
+													!confirm(
+														'Reverse this approval? This will deduct notes and notify the user.',
+													)
+												)
+													e.preventDefault();
+											}}
+										>
 											<input type="hidden" name="shipId" value={ship.id} />
-											<button type="submit" class="btn btn-xs btn-outline btn-error">Reverse Approval</button>
+											<button type="submit" class="btn btn-xs btn-outline btn-error">
+												Reverse Approval
+											</button>
 										</form>
 									{/if}
 									<span class="text-base-content/40 ml-auto text-xs">
@@ -356,9 +374,8 @@
 												{#if r.review.adjustedHours}
 													{@const rate = r.review.notesPerHour ?? NOTES_PER_HOUR}
 													<span class="text-base-content/50 text-xs">
-														{r.review.adjustedHours}h &middot; {Math.ceil(
-															r.review.adjustedHours * rate,
-														)} notes @ {rate}/h
+														{r.review.adjustedHours}h &middot;
+														{Math.ceil(r.review.adjustedHours * rate)} notes @ {rate}/h
 													</span>
 												{/if}
 												{#if r.review.isInternal}
@@ -383,14 +400,16 @@
 										<div class="flex shrink-0 items-center gap-2">
 											<span class="text-base-content/40 text-xs">
 												{new Date(r.review.createdAt).toLocaleString()}
-												{#if isEdited}<em class="not-italic opacity-60"> (edited)</em>{/if}
+												{#if isEdited}<em class="not-italic opacity-60">(edited)</em>{/if}
 											</span>
 											{#if r.review.reviewerId === data.currentUserId}
 												<button
 													class="btn btn-outline btn-xs"
 													onclick={() => openEdit(r)}
-													popovertarget="edit-review">Edit</button
+													popovertarget="edit-review"
 												>
+													Edit
+												</button>
 											{/if}
 										</div>
 									</div>
@@ -420,9 +439,8 @@
 												<span class="badge badge-warning badge-sm">Suggested (pending HQ)</span>
 												{#if s.suggestion.adjustedHours}
 													<span class="text-base-content/50 text-xs">
-														{s.suggestion.adjustedHours}h &middot; {Math.ceil(
-															s.suggestion.adjustedHours * rate,
-														)} notes @ {rate}/h
+														{s.suggestion.adjustedHours}h &middot;
+														{Math.ceil(s.suggestion.adjustedHours * rate)} notes @ {rate}/h
 													</span>
 												{/if}
 											</div>
@@ -486,9 +504,9 @@
 							/>
 						</fieldset>
 						<fieldset class="fieldset p-0">
-							<legend class="fieldset-legend text-xs font-normal"
-								>Notes per Hour — ${hourlyRate}/hr</legend
-							>
+							<legend class="fieldset-legend text-xs font-normal">
+								Notes per Hour — ${hourlyRate}/hr
+							</legend>
 							<div class="flex items-center gap-3">
 								<input
 									type="range"
@@ -534,16 +552,18 @@
 								name="comment"
 								rows="3"
 								class="textarea textarea-bordered textarea-sm w-full"
-								placeholder={reviewMode === 'internal_comment'
-									? 'Only reviewers will see this...'
-									: 'The shipper will be notified...'}
+								placeholder={
+									reviewMode === 'internal_comment'
+										? 'Only reviewers will see this...'
+										: 'The shipper will be notified...'
+								}
 							></textarea>
 						</fieldset>
 					{:else}
 						<fieldset class="fieldset p-0">
-							<legend class="fieldset-legend text-xs font-normal"
-								>Shipper-visible comment (required)</legend
-							>
+							<legend class="fieldset-legend text-xs font-normal">
+								Shipper-visible comment (required)
+							</legend>
 							<textarea
 								required
 								name="userComment"
@@ -553,9 +573,9 @@
 							></textarea>
 						</fieldset>
 						<fieldset class="fieldset p-0">
-							<legend class="fieldset-legend text-xs font-normal"
-								>Review-team-only comment (required)</legend
-							>
+							<legend class="fieldset-legend text-xs font-normal">
+								Review-team-only comment (required)
+							</legend>
 							<textarea
 								required
 								name="internalComment"

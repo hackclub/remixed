@@ -1,7 +1,7 @@
-import { decrypt } from '$lib/server/crypto';
-import { db } from '$lib/server/db';
-import { projects } from '$lib/server/db/schema';
-import { HackatimeClient } from '$lib/server/hackatime';
+import { decrypt } from '#lib/server/crypto.ts';
+import { db } from '#lib/server/db/index.ts';
+import { projects } from '#lib/server/db/schema.ts';
+import { HackatimeClient } from '#lib/server/hackatime.ts';
 import { eq } from 'drizzle-orm';
 import type { RequestHandler } from './$types';
 

@@ -1,9 +1,9 @@
-import { recordAuditLog } from '$lib/server/audit';
-import { db } from '$lib/server/db';
-import { deletedShopItems, orders, shopItems, users } from '$lib/server/db/schema';
+import { recordAuditLog } from '#lib/server/audit.ts';
+import { db } from '#lib/server/db/index.ts';
+import { deletedShopItems, orders, shopItems, users } from '#lib/server/db/schema.ts';
 import { count, eq } from 'drizzle-orm';
 import type { Actions, PageServerLoad } from './$types';
-import { sendShopMessage } from '$lib/server/slack/shop_message';
+import { sendShopMessage } from '#lib/server/slack/shop_message.ts';
 import { fail } from '@sveltejs/kit';
 
 export const load: PageServerLoad = async () => {

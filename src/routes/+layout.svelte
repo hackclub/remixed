@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { afterNavigate } from '$app/navigation';
 	import { page } from '$app/state';
-	import EndedBanner from '$lib/EndedBanner.svelte';
-	import PageHeader from '$lib/PageHeader.svelte';
-	import ProfileCard from '$lib/ProfileCard.svelte';
-	import Sidebar from '$lib/Sidebar.svelte';
+	import EndedBanner from '#lib/EndedBanner.svelte';
+	import PageHeader from '#lib/PageHeader.svelte';
+	import ProfileCard from '#lib/ProfileCard.svelte';
+	import Sidebar from '#lib/Sidebar.svelte';
 	import { onMount } from 'svelte';
 	import './layout.css';
 
@@ -31,12 +31,16 @@
 		return () => observer.disconnect();
 	});
 
-	afterNavigate(() => {
+	afterNavigate(({ shallow, type }) => {
+		if (shallow && type === 'goto') return;
+
 		applyTitleSuffix();
 	});
 </script>
 
-<svelte:head><link rel="icon" href="/favicon.ico" /></svelte:head>
+<svelte:head>
+	<link rel="icon" href="/favicon.ico" />
+</svelte:head>
 {#if page.url.pathname.startsWith('/admin')}
 	{@render children()}
 {:else}

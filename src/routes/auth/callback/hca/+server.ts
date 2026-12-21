@@ -1,7 +1,7 @@
 import { redirect, isRedirect } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { db } from '$lib/server/db';
-import { users } from '$lib/server/db/schema';
+import { db } from '#lib/server/db/index.ts';
+import { users } from '#lib/server/db/schema.ts';
 import { eq, or } from 'drizzle-orm';
 import {
 	consumeOauthState,
@@ -10,8 +10,8 @@ import {
 	fetchHcaProfile,
 	fetchSlackIdentity,
 	hcaCallbackUrl,
-} from '$lib/server/auth';
-import { encrypt } from '$lib/server/crypto';
+} from '#lib/server/auth.ts';
+import { encrypt } from '#lib/server/crypto.ts';
 
 function fallbackUsername(
 	firstName: string | undefined,

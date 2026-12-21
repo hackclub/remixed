@@ -5,7 +5,7 @@ import {
 	listMcpTokens,
 	revokeMcpToken,
 	deleteMcpToken,
-} from '$lib/server/mcp/tokens';
+} from '#lib/server/mcp/tokens.ts';
 
 export const load: PageServerLoad = async ({ url }) => {
 	const tokens = await listMcpTokens();
